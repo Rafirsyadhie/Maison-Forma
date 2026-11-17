@@ -3,11 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ProjectCard } from '@/components/projects/ProjectCard'
 import { ProjectPager } from '@/components/projects/ProjectPager'
-import { Plate, type Ratio } from '@/components/ui/Plate'
-import { FadeIn } from '@/components/ui/Reveal'
+import { ProjectStory } from '@/components/projects/ProjectStory'
+import { Plate } from '@/components/ui/Plate'
 import { adjacentProjects, getProject, projects, relatedProjects } from '@/data/projects'
 import { cn } from '@/lib/cn'
-import { CONTENT_WIDTH_SIZES, ogImages, ratioFor } from '@/lib/content'
+import { CONTENT_WIDTH_SIZES, ogImages } from '@/lib/content'
 
 export const dynamicParams = false
 
@@ -24,29 +24,6 @@ export async function generateMetadata({ params }: PageProps<'/projects/[slug]'>
     openGraph: { title: project.title, description: project.summary, images: ogImages(project.hero) },
   }
 }
-
-type Slot = { ratio: Ratio; className: string; sizes: string }
-
-// Gallery slots: landscape photos take the wider spans. Each slot carries its ratio, columns and a
-// sizes hint capped at the 1320px content width (7 of 12 columns ~ 760px, 5 ~ 540px, 4 ~ 430px).
-const wide = '(width >= 90rem) 760px, (width >= 64rem) 54vw, 100vw'
-const medium = '(width >= 90rem) 540px, (width >= 64rem) 38vw, (width >= 48rem) 62vw, 100vw'
-const narrow = '(width >= 90rem) 430px, (width >= 64rem) 30vw, (width >= 48rem) 62vw, 100vw'
-
-const middle: Slot = { ratio: '4/5', className: 'col-span-4 md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-9 lg:mt-40', sizes: narrow }
-
-const gallerySlots: { landscape: Slot; portrait: Slot }[] = [
-  {
-    landscape: { ratio: '3/2', className: 'col-span-4 md:col-span-8 lg:col-span-7', sizes: wide },
-    portrait: { ratio: '4/5', className: 'col-span-4 md:col-span-5 lg:col-span-5', sizes: medium },
-  },
-  // The middle plate is always tall and dropped below its neighbour's top edge, whatever the photo.
-  { landscape: middle, portrait: middle },
-  {
-    landscape: { ratio: '3/2', className: 'col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-3', sizes: wide },
-    portrait: { ratio: '4/5', className: 'col-span-4 md:col-span-5 md:col-start-2 lg:col-span-4 lg:col-start-3', sizes: narrow },
-  },
-]
 
 export default async function ProjectPage({ params }: PageProps<'/projects/[slug]'>) {
   const project = getProject((await params).slug)
@@ -102,46 +79,7 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
         frameClassName="max-h-[80svh]"
       />
 
-      <section aria-label="Overview and design concept" className="px-page py-section">
-        <div className="grid-editorial gap-y-14">
-          <FadeIn className="col-span-4 md:col-span-6 lg:col-span-5">
-            <h2 className="text-title">Overview</h2>
-            {project.overview.map((p) => (
-              <p key={p.slice(0, 24)} className="mt-6 text-body text-ink-muted">
-                {p}
-              </p>
-            ))}
-          </FadeIn>
-          <FadeIn className="col-span-4 md:col-span-6 md:col-start-3 lg:col-span-5 lg:col-start-8 lg:mt-28">
-            <h2 className="text-title">Design concept</h2>
-            {project.concept.map((p) => (
-              <p key={p.slice(0, 24)} className="mt-6 text-body text-ink-muted">
-                {p}
-              </p>
-            ))}
-          </FadeIn>
-        </div>
-      </section>
-
-      <section aria-label="Gallery" className="px-page pb-section">
-        <div className="grid-editorial gap-y-14 md:gap-y-20">
-          {project.gallery.map((item, i) => {
-            const slot = gallerySlots[i]![ratioFor(item.image) === '3/2' ? 'landscape' : 'portrait']
-            return (
-              <Plate
-                key={item.image.id}
-                reveal
-                image={item.image}
-                ratio={slot.ratio}
-                sizes={slot.sizes}
-                label={`Plate ${String(i + 2).padStart(2, '0')}`}
-                caption={item.caption}
-                className={slot.className}
-              />
-            )
-          })}
-        </div>
-      </section>
+      <ProjectStory project={project} />
 
       <section aria-labelledby="materials-title" className="ground-ivory px-page py-section">
         <div className="grid-editorial gap-y-12">
