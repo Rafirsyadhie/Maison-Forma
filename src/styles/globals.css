@@ -56,6 +56,8 @@
   --animate-rise: rise 0.7s var(--ease-editorial) both;
   --animate-fade-up: fade-up 0.6s var(--ease-editorial) both;
   --animate-clip-up: clip-up 1s var(--ease-editorial) both;
+  /* Mobile menu: a modal, so 320ms (inside the 200-500ms band for dialogs). */
+  --animate-menu-in: fade-up 0.32s var(--ease-editorial) both;
 
   @keyframes rise {
     from {
@@ -241,7 +243,64 @@
   }
 }
 
+/*
+  Route change: the old page fades out (150ms), the new one fades in with a 12px rise (300ms, starting
+  at 100ms). Total about 400ms, inside the brief's 350-500ms. Crossfade, not a slide: it says "next
+  page" without sweeping content across the screen. The header keeps its place as the anchor.
+*/
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: 150ms var(--ease-editorial) both vt-fade-out;
+}
+::view-transition-new(.page) {
+  animation: 300ms var(--ease-editorial) 100ms both vt-fade-in;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Project filter: same place, different content, so a plain crossfade of the grid. */
+::view-transition-group(.grid-swap) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-editorial);
+}
+::view-transition-old(.grid-swap),
+::view-transition-new(.grid-swap) {
+  animation-duration: 300ms;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
   *,
   ::before,
   ::after {

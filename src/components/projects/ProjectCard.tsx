@@ -10,16 +10,19 @@ export function ProjectCard({
   ratio,
   sizes,
   className,
+  reveal = true,
 }: {
   project: Project
   ratio: Ratio
   sizes: string
   className?: string
+  /** Scroll-triggered clip reveal; off where the grid already animates as a whole (the project filter). */
+  reveal?: boolean
 }) {
   const href = `/projects/${project.slug}` as Route
   return (
     <Plate
-      reveal
+      reveal={reveal}
       href={href}
       image={project.hero}
       ratio={ratio}

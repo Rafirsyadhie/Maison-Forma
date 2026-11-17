@@ -52,6 +52,8 @@ export function Header() {
 
   return (
     <header
+      // Named so route transitions leave it in place (see ::view-transition-group(site-header)).
+      style={{ viewTransitionName: 'site-header' }}
       className={cn(
         'sticky top-0 z-40 border-b transition-[background-color,border-color] duration-300',
         scrolled ? 'border-rule bg-limestone' : 'border-transparent bg-transparent',
@@ -103,7 +105,7 @@ export function Header() {
         ref={dialogRef}
         id="mobile-menu"
         aria-label="Menu"
-        className="ground-limestone m-0 h-dvh max-h-none w-full max-w-none p-0 open:animate-fade-up backdrop:bg-charcoal/40"
+        className="ground-limestone m-0 h-dvh max-h-none w-full max-w-none p-0 open:animate-menu-in backdrop:bg-charcoal/40"
       >
         <div className="px-page flex h-full flex-col">
           <div className="flex h-16 items-center justify-between">

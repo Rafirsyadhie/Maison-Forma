@@ -70,7 +70,7 @@ export function Plate({
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
-      className="object-cover transition-transform duration-700 ease-editorial group-hover/card:scale-[1.03] group-focus-within/card:scale-[1.03]"
+      className="object-cover transition-[scale] duration-[350ms] ease-editorial group-hover/card:scale-[1.03] group-focus-within/card:scale-[1.03]"
     />
   ) : (
     // Sand frame with Charcoal text (7.4:1) regardless of the section ground.

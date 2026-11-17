@@ -8,7 +8,8 @@ type Variant = 'solid' | 'outline'
 // Square corners everywhere (shape lock). The 48px minimum height clears the 44px tap target.
 const base =
   'inline-flex min-h-12 items-center justify-center gap-3 px-7 text-small font-medium tracking-[0.01em] ' +
-  'transition-[background-color,color,border-color,scale] duration-300 ease-editorial ' +
+  // Colour changes use a plain ease over 300ms; the press scale answers within 150ms on a strong ease-out.
+  '[transition:background-color_300ms_ease,color_300ms_ease,border-color_300ms_ease,scale_150ms_var(--ease-editorial)] ' +
   'active:scale-[0.98] disabled:opacity-45 disabled:active:scale-100'
 
 // Colors come from the section's semantic roles, so the same button works on every ground.

@@ -85,10 +85,8 @@ export default function AboutPage() {
         </h2>
         <ol className="grid-editorial mt-14 gap-y-12">
           {principles.map((p, i) => (
-            <FadeIn
-              as="li"
+            <li
               key={p.title}
-              delay={i * 0.08}
               className={cn(
                 'col-span-4 border-t border-rule pt-6 md:col-span-4 lg:col-span-5',
                 i % 2 === 1 && 'lg:col-start-8 lg:mt-20',
@@ -97,7 +95,7 @@ export default function AboutPage() {
               <span className="text-meta text-ink-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="mt-3 text-title">{p.title}</h3>
               <p className="mt-4 max-w-[44ch] text-body text-ink-muted">{p.text}</p>
-            </FadeIn>
+            </li>
           ))}
         </ol>
       </section>

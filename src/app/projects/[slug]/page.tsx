@@ -136,10 +136,10 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
             </h2>
             <dl className="mt-10 border-b border-rule">
               {project.materials.map((m) => (
-                <FadeIn key={m.name} className="grid gap-2 border-t border-rule py-6 md:grid-cols-[14rem_1fr] md:gap-6">
+                <div key={m.name} className="grid gap-2 border-t border-rule py-6 md:grid-cols-[14rem_1fr] md:gap-6">
                   <dt className="font-display text-title">{m.name}</dt>
                   <dd className="text-body text-ink-muted md:pt-1">{m.note}</dd>
-                </FadeIn>
+                </div>
               ))}
             </dl>
             <p className="mt-8 max-w-[60ch] text-meta text-ink-muted">

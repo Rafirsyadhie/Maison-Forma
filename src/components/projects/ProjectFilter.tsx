@@ -2,6 +2,7 @@
 
 import type { Route } from 'next'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { ViewTransition } from 'react'
 import { ProjectCard } from '@/components/projects/ProjectCard'
 import type { Ratio } from '@/components/ui/Plate'
 import type { Project, ProjectCategory } from '@/data/types'
@@ -69,6 +70,9 @@ export function ProjectFilterView({ projects, categories, active, onChoose }: Vi
         {active === 'All' ? '' : ` in ${active}`}
       </p>
 
+      {/* Changing the key on a navigation makes React crossfade the old and new grid (styled as .grid-swap). */}
+      <ViewTransition key={active} name="project-grid" share="grid-swap" enter="grid-swap" default="none">
+        <div>
       {visible.length === 0 ? (
         <div className="mt-16 border-y border-rule py-16">
           <p className="font-display text-title">No projects in this category yet.</p>
@@ -84,10 +88,21 @@ export function ProjectFilterView({ projects, categories, active, onChoose }: Vi
         <div className="grid-editorial mt-12 gap-y-14 md:mt-16 md:gap-y-20">
           {visible.map((project, i) => {
             const slot = recipe[i % recipe.length]!
-            return <ProjectCard key={project.slug} project={project} ratio={slot.ratio} sizes={slot.sizes} className={slot.className} />
+            return (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                ratio={slot.ratio}
+                sizes={slot.sizes}
+                className={slot.className}
+                reveal={false}
+              />
+            )
           })}
         </div>
       )}
+        </div>
+      </ViewTransition>
     </>
   )
 }

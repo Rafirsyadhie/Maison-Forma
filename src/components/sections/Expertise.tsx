@@ -27,16 +27,14 @@ export function Expertise() {
 
         <ol className="col-span-4 border-b border-rule md:col-span-8 lg:col-span-7 lg:col-start-6">
           {services.map((service, i) => (
-            <FadeIn
-              as="li"
+            <li
               key={service.slug}
-              delay={i * 0.08}
               className="grid grid-cols-[3rem_1fr] gap-x-4 gap-y-3 border-t border-rule py-8 md:grid-cols-[4rem_1fr_1fr] md:gap-x-6 md:py-10"
             >
               <span className="pt-2 text-meta text-ink-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="text-title">{service.title}</h3>
               <p className="col-start-2 text-body text-ink-muted md:col-start-3 md:pt-1">{service.summary}</p>
-            </FadeIn>
+            </li>
           ))}
         </ol>
       </div>
