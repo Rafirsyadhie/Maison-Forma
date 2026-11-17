@@ -320,6 +320,17 @@ Deliberately not added: shadcn/Radix, GSAP, Lenis, clsx/tailwind-merge (a 3-line
 | 5 QA | tsc, eslint, production build, responsive sweep, console capture, image checks, a11y and performance review | `code-review`, `simplify`, `antislop-code`; Lighthouse only if it runs (numbers reported only when measured) |
 | 6 Polish and deploy prep | Visual fixes, metadata, README, env docs, Vercel instructions | No deployment without your authorization |
 
+## Build log
+
+- **Phase 2 (2026-11-17):** homepage built.
+  - Inner routes exist as labelled "In progress" pages so every nav link resolves (R-24) until Phase 3 replaces them.
+  - The featured journal story is "Designing Spaces Around Natural Light": its photograph carries a large frame far better than the stone texture.
+  - Photographer series reserved for the Phase 3 galleries:
+    - `alef_visuals`: Serene Residence
+    - `timschmidbauer`: The Solace Apartment
+    - `whiterainforest`: Forma Coffee House
+    - `nerissa_j_photography`: Nara Retreat
+
 ## 11. Defaults I'll apply unless you object
 
 1. **Content volume:** 6 conceptual projects (the brief's 4 plus 2 more, so each filter category shows more than one item) and 5 journal articles (the brief's 3 plus 2, so the journal grid isn't a single pair).
