@@ -331,6 +331,13 @@ Deliberately not added: shadcn/Radix, GSAP, Lenis, clsx/tailwind-merge (a 3-line
     - `whiterainforest`: Forma Coffee House
     - `nerissa_j_photography`: Nara Retreat
 
+- **Phase 3 (2026-11-17):** inner pages built.
+  - Content: six projects (Linea Workspace and Teras House added) and five articles (Courtyards, Joinery added).
+  - Photo library: 49 photos.
+  - Forma Coffee House and Nara Retreat galleries mix photographers in one palette, because neither photographer has a single-place series. Every photo keeps its own credit.
+  - The project filter uses `useSearchParams` inside `<Suspense>`, with the static gallery as the fallback.
+  - The contact form is a demonstration: client-side validation, an error summary, and a success state that says nothing was sent.
+
 ## 11. Defaults I'll apply unless you object
 
 1. **Content volume:** 6 conceptual projects (the brief's 4 plus 2 more, so each filter category shows more than one item) and 5 journal articles (the brief's 3 plus 2, so the journal grid isn't a single pair).
