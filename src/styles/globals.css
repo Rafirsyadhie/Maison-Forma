@@ -155,6 +155,9 @@
 @utility py-section {
   padding-block: var(--section-space);
 }
+@utility pb-section {
+  padding-bottom: var(--section-space);
+}
 
 @layer base {
   :root {

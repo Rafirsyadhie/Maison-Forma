@@ -23,6 +23,11 @@ export const articles: Article[] = [
         type: 'p',
         text: 'Travertine, with its open pores and uneven banding, is a good example. A common instinct is to specify a filled, polished finish so the surface reads as one flat colour. We usually suggest a honed finish instead, leaving a few of the voids open. Underfoot it feels softer, and in low morning light the floor reads as stone rather than as a print of stone.',
       },
+      {
+        type: 'image',
+        image: photo('inline-materials', 'Wall of rough-hewn rectangular stone blocks with deep mortar joints.'),
+        caption: 'Rough-hewn stone, each block slightly different',
+      },
       { type: 'h2', text: 'Finishes that move with the day' },
       {
         type: 'p',
@@ -65,6 +70,11 @@ export const articles: Article[] = [
         type: 'p',
         text: "Close to the equator, the challenge is rarely a shortage of daylight. Jakarta's sun stands high for most of the year, and unshaded glass facing east or west can turn a living room into a greenhouse by mid-morning. Deep roof overhangs, timber screens and planted courtyards keep the brightness while cutting the heat that arrives with it.",
       },
+      {
+        type: 'image',
+        image: photo('inline-light', 'Diagonal bars of sunlight and shadow falling across a textured plaster surface.'),
+        caption: 'Filtered light on plaster',
+      },
       { type: 'h2', text: 'Placing rooms by the hour' },
       {
         type: 'p',
@@ -102,6 +112,11 @@ export const articles: Article[] = [
         type: 'p',
         text: 'Calm rooms usually come from good storage rather than restraint alone. Full-height joinery, cupboards that close flush with the wall and a proper place for everyday clutter do more for a quiet interior than any styling decision. We plan storage early, before furniture and finishes, because it shapes the walls themselves.',
       },
+      {
+        type: 'image',
+        image: photo('inline-minimal', 'Living room with warm wood panelling, a backlit mirror and a pale dining area beyond.'),
+        caption: 'Timber panelling and a restrained palette',
+      },
       { type: 'h2', text: 'Fewer materials, used well' },
       {
         type: 'p',
@@ -118,6 +133,77 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: 'courtyards-and-the-tropical-house',
+    title: 'Courtyards and the Tropical House',
+    excerpt: 'An open room at the centre of a house can do more for comfort than any machine. Notes on shade, air and privacy.',
+    category: 'Architecture',
+    date: '2026-11-05',
+    cover: photo('journal-courtyards', 'Concrete house wall beside a grassy courtyard and a paved path, seen from above.'),
+    coverCaption: 'Courtyard and path',
+    body: [
+      {
+        type: 'p',
+        text: 'Long before air conditioning, houses across Southeast Asia kept cool by opening up rather than closing in. The courtyard is one of the oldest ways to do it, and we think it deserves a larger place in contemporary homes.',
+      },
+      { type: 'h2', text: 'Moving air through the plan' },
+      {
+        type: 'p',
+        text: 'A courtyard gives every surrounding room a second side to open. Warm air rises out of the open centre and draws cooler air in through the rooms, so a breeze can move through the house even on a still afternoon. The effect is strongest when rooms are one deep and have openings on both faces.',
+      },
+      { type: 'h2', text: 'Shade and planting' },
+      {
+        type: 'p',
+        text: 'The proportions matter. A courtyard that is narrow and tall stays shaded for most of the day; a wide one collects heat. Planting changes the balance again: a single tree can shade the ground, cool the air through its leaves and give the rooms around it something to look at.',
+      },
+      { type: 'h2', text: 'Privacy without walls' },
+      {
+        type: 'p',
+        text: 'In a dense city, the courtyard also solves a social problem. Rooms can open fully to the light and the garden without opening to the street or the neighbours. For many households, that inward-looking calm is the main reason to build around a courtyard at all.',
+      },
+    ],
+  },
+  {
+    slug: 'joinery-as-architecture',
+    title: 'Joinery as Architecture',
+    excerpt: 'Built-in timber work is often treated as furniture. We think of it as part of the building, and plan it that way.',
+    category: 'Craft',
+    date: '2026-11-12',
+    cover: photo('journal-joinery', 'Close-up of a carved timber joint where one piece of wood sits into another.'),
+    coverCaption: 'Timber joint, close up',
+    body: [
+      {
+        type: 'p',
+        text: 'Joinery is usually the last thing to be designed and the first thing to be cut when a budget tightens. We try to reverse that order, because well-planned joinery changes how a room works more than almost any other element.',
+      },
+      { type: 'h2', text: 'Walls that hold things' },
+      {
+        type: 'p',
+        text: 'A wall of cupboards can take the place of a partition, hold everything a room needs and still read as a calm surface. When joinery is drawn at the same time as the plan, doors, windows and joinery can line up with each other, and the room feels deliberate rather than furnished.',
+      },
+      { type: 'h2', text: 'Details at hand height' },
+      {
+        type: 'p',
+        text: 'People touch joinery every day: handles, edges, the front of a drawer. Those are the places where materials and craft matter most. A rounded edge, a recessed pull cut into solid timber or a drawer that closes with a soft, even weight make a room feel cared for long after the novelty of a finish has worn off.',
+      },
+      {
+        type: 'p',
+        text: 'Solid timber also allows for repair. A scratched panel can be sanded and re-oiled; a veneered or lacquered one usually has to be replaced. Over the life of a home, that difference adds up.',
+      },
+    ],
+  },
 ]
 
 export const featuredArticle = articles.find((a) => a.featured) ?? articles[0]!
+
+export function getArticle(slug: string) {
+  return articles.find((a) => a.slug === slug)
+}
+
+/** Most recent first. */
+export const articlesByDate = [...articles].sort((a, b) => b.date.localeCompare(a.date))
+
+/** Two other articles, most recent first. */
+export function relatedArticles(slug: string, count = 2) {
+  return articlesByDate.filter((a) => a.slug !== slug).slice(0, count)
+}

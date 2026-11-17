@@ -25,6 +25,8 @@ export type NavItem = { label: string; href: Route }
 
 export type ProjectCategory = 'Residential' | 'Interior' | 'Commercial' | 'Hospitality'
 
+export type Captioned = { image: Img; caption: string }
+
 /** Every project is a conceptual portfolio piece; the status is part of the type so it can't be dropped. */
 export type Project = {
   slug: string
@@ -37,12 +39,24 @@ export type Project = {
   hero: Img
   /** Short caption for the hero plate, e.g. "Garden facade" */
   heroCaption: string
+  overview: string[]
+  concept: string[]
+  materials: { name: string; note: string }[]
+  /** Material detail photograph shown beside the palette */
+  materialImage: Captioned
+  /** Three photographs, laid out asymmetrically on the detail page */
+  gallery: [Captioned, Captioned, Captioned]
 }
 
 export type Service = {
   slug: string
   title: string
   summary: string
+  intro: string
+  description: string
+  scope: string[]
+  deliverables: string[]
+  image: Img
 }
 
 export type Stage = {
@@ -51,7 +65,10 @@ export type Stage = {
   text: string
 }
 
-export type ArticleBlock = { type: 'p'; text: string } | { type: 'h2'; text: string }
+export type ArticleBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h2'; text: string }
+  | { type: 'image'; image: Img; caption: string }
 
 export type Article = {
   slug: string

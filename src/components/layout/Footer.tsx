@@ -33,10 +33,10 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="col-span-2 md:col-span-2 lg:col-span-3 lg:col-start-9">
+        <div className="col-span-4 md:col-span-2 lg:col-span-3 lg:col-start-9">
           <h2 className="font-sans text-meta tracking-[0.06em] text-ink-muted uppercase">Contact</h2>
           {/* Shown as text, not mailto: the address sits on a reserved test domain and receives no mail. */}
-          <p className="mt-4 text-small break-all">{site.email}</p>
+          <p className="mt-4 text-small">{site.email}</p>
           <p className="mt-1 text-meta text-ink-muted">Illustrative address</p>
 
           <h2 className="mt-8 font-sans text-meta tracking-[0.06em] text-ink-muted uppercase">Social</h2>
