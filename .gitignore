@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# env files (the Unsplash Access Key lives in .env.local)
+.env*
+!.env.example
+
+# local verification captures (screenshots, visual-evidence.json)
+.evidence/
+
+# typescript
+*.tsbuildinfo
+
+# misc
+.DS_Store
+npm-debug.log*
+.vercel

@@ -1,0 +1,256 @@
+@import 'tailwindcss';
+
+/*
+  Maison Forma design tokens.
+  Raw brand colors appear only in this block. Components use the semantic roles
+  (ground, ink, ink-muted, rule) so a section can change its ground without
+  breaking contrast. Measured pairings are recorded in docs/plan.md, section 4.3.
+*/
+@theme static {
+  --color-limestone: #f3efe8;
+  --color-ivory: #e7dfd2;
+  --color-sand: #d6c8b5;
+  --color-stone: #b4a38d;
+  --color-taupe: #998875;
+  --color-charcoal: #39352f;
+  --color-brown: #756b5d;
+  /* Muted Brown at 90% brightness: 4.67:1 on Warm Ivory, where #756b5d only reaches 3.95:1. */
+  --color-brown-deep: #696054;
+}
+
+@theme {
+  /* Breakpoints from the brief: tablet 768, desktop 1024, large desktop 1440. */
+  --breakpoint-sm: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+  --breakpoint-2xl: initial;
+
+  /*
+    Type scale. Display sizes stay inside the brief's ranges and cap at 80px / 60px.
+    Cormorant is reserved for 24px and up; it gets too thin below that.
+  */
+  /* 46px at 360, 73px at 1024 (brief minimum 72), capped at 80px from about 1190px. */
+  --text-hero: clamp(2.75rem, 1.95rem + 4.1vw, 5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.012em;
+  --text-display: clamp(2.125rem, 1.4rem + 2.6vw, 3.75rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.01em;
+  --text-title: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem);
+  --text-title--line-height: 1.15;
+  --text-lead: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-body: clamp(1rem, 0.96rem + 0.12vw, 1.0625rem);
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-nav: 0.8125rem;
+  --text-nav--line-height: 1.4;
+  --text-meta: clamp(0.6875rem, 0.66rem + 0.1vw, 0.75rem);
+  --text-meta--line-height: 1.45;
+
+  --ease-editorial: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* CSS-only intro motion for above-the-fold content: it starts at first paint, before hydration. */
+  --animate-rise: rise 0.7s var(--ease-editorial) both;
+  --animate-fade-up: fade-up 0.6s var(--ease-editorial) both;
+  --animate-clip-up: clip-up 1s var(--ease-editorial) both;
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes clip-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-dm-sans);
+
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+}
+
+/* Section grounds. Each one sets the semantic roles for everything inside it. */
+@utility ground-limestone {
+  --ground: var(--color-limestone);
+  --ink: var(--color-charcoal);
+  --ink-muted: var(--color-brown);
+  --rule: var(--color-stone);
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+@utility ground-ivory {
+  --ground: var(--color-ivory);
+  --ink: var(--color-charcoal);
+  --ink-muted: var(--color-brown-deep);
+  --rule: var(--color-stone);
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+@utility ground-charcoal {
+  --ground: var(--color-charcoal);
+  --ink: var(--color-limestone);
+  --ink-muted: var(--color-stone);
+  --rule: var(--color-brown);
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+/*
+  Page frame: 20px margins on mobile, 32px on tablet, 60px from 1024px, content capped at 1320px.
+  Padding is computed from 100% of the full-width parent, never 100vw, so the scrollbar can't
+  cause horizontal overflow. pl-page alone lets content bleed to the right viewport edge.
+*/
+@utility px-page {
+  padding-inline: max(var(--page-margin), calc((100% - var(--content-max)) / 2));
+}
+@utility pl-page {
+  padding-left: max(var(--page-margin), calc((100% - var(--content-max)) / 2));
+}
+@utility pr-page {
+  padding-right: max(var(--page-margin), calc((100% - var(--content-max)) / 2));
+}
+
+/* 4 columns on mobile, 8 on tablet, 12 from 1024px. */
+@utility grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Default section rhythm: 64px on phones up to 128px on wide screens. Sections may vary it on purpose. */
+@utility py-section {
+  padding-block: var(--section-space);
+}
+
+@layer base {
+  :root {
+    --ground: var(--color-limestone);
+    --ink: var(--color-charcoal);
+    --ink-muted: var(--color-brown);
+    --rule: var(--color-stone);
+
+    --content-max: 82.5rem;
+    --page-margin: 1.25rem;
+    --gutter: 1rem;
+    --section-space: clamp(4rem, 3rem + 4.2vw, 8rem);
+
+    color-scheme: light;
+    background-color: var(--color-limestone);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (width >= 48rem) {
+    :root {
+      --page-margin: 2rem;
+      --gutter: 1.25rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --page-margin: 3.75rem;
+      --gutter: 1.5rem;
+    }
+  }
+
+  body {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-sand);
+    color: var(--color-charcoal);
+  }
+
+  /* One focus style everywhere; it follows the section's ink color, so it holds on every ground. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role='button'],
+  [role='tab'],
+  input[type='checkbox'],
+  input[type='radio'] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Scroll reveals set inline styles from Motion; show their content immediately instead. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
