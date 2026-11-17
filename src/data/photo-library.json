@@ -1,4 +1,52 @@
 {
+  "about-1": {
+    "id": "aAxvD7wn7x8",
+    "src": "https://images.unsplash.com/photo-1666307578906-164f8887a839?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTl8fHRyb3BpY2FsJTIwdmlsbGElMjBhcmNoaXRlY3R1cmUlMjBtaW5pbWFsfGVufDF8fHx8MTc5NDkwNzMyN3ww&ixlib=rb-4.1.0",
+    "width": 5184,
+    "height": 3456,
+    "color": "#f3f3f3",
+    "credit": {
+      "name": "Nahima Aparicio",
+      "profileUrl": "https://unsplash.com/@nahimaaparicio"
+    },
+    "unsplashDescription": "a wooden structure with a staircase"
+  },
+  "about-2": {
+    "id": "3NEdWCoVq04",
+    "src": "https://images.unsplash.com/photo-1787484537363-b06e5ef76736?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTZ8fHRyYXZlcnRpbmUlMjBzdG9uZSUyMHRleHR1cmV8ZW58MXwyfHx8MTc5NDkwNzMyOXww&ixlib=rb-4.1.0",
+    "width": 3024,
+    "height": 3024,
+    "color": "#c0c0a6",
+    "credit": {
+      "name": "Andy Watkins",
+      "profileUrl": "https://unsplash.com/@andywatkins"
+    },
+    "unsplashDescription": "A rough beige concrete surface with deep irregular indentations and weathered texture"
+  },
+  "about-3": {
+    "id": "yeaJBbTmNM0",
+    "src": "https://images.unsplash.com/photo-1786191701905-72b220cb9b07?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MjF8fG1pbmltYWwlMjBjb2ZmZWUlMjBzaG9wJTIwaW50ZXJpb3IlMjB3b29kfGVufDF8fHx8MTc5NDkwNzMyNXww&ixlib=rb-4.1.0",
+    "width": 2893,
+    "height": 3858,
+    "color": "#404040",
+    "credit": {
+      "name": "Kadek Brahmana Nawa Putra",
+      "profileUrl": "https://unsplash.com/@kadkbram"
+    },
+    "unsplashDescription": "Wooden chairs with cane backs arranged around a table in a sunlit room"
+  },
+  "contact": {
+    "id": "ur2EdfYS2SI",
+    "src": "https://images.unsplash.com/photo-1642523209609-b10fd6427751?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MjN8fHRyb3BpY2FsJTIwdmlsbGElMjBhcmNoaXRlY3R1cmUlMjBtaW5pbWFsfGVufDF8fHx8MTc5NDkwNzMyN3ww&ixlib=rb-4.1.0",
+    "width": 3024,
+    "height": 4032,
+    "color": "#f3f3f3",
+    "credit": {
+      "name": "Daryl Han",
+      "profileUrl": "https://unsplash.com/@darylbydesign"
+    },
+    "unsplashDescription": "a white building with a tree in front of it"
+  },
   "contact-cta": {
     "id": "PYL_nO-0ZjE",
     "src": "https://images.unsplash.com/photo-1697538022262-7eb736179973?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MjN8fG1vZGVybiUyMGhvdXNlJTIwZXh0ZXJpb3IlMjBjb25jcmV0ZSUyMHdvb2R8ZW58MXwwfHx8MTc5NDkwNzMyNHww&ixlib=rb-4.1.0",
@@ -10,6 +58,54 @@
       "profileUrl": "https://unsplash.com/@creatopy"
     },
     "unsplashDescription": "a wooden house with a walkway leading to it"
+  },
+  "forma-1": {
+    "id": "Cw35iZ-CCos",
+    "src": "https://images.unsplash.com/photo-1634133958135-25e6d58df149?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTB8fG1pbmltYWwlMjBjb2ZmZWUlMjBzaG9wJTIwaW50ZXJpb3IlMjB3b29kfGVufDF8fHx8MTc5NDkwNzMyNXww&ixlib=rb-4.1.0",
+    "width": 6000,
+    "height": 4000,
+    "color": "#8c7359",
+    "credit": {
+      "name": "sq lim",
+      "profileUrl": "https://unsplash.com/@sql"
+    },
+    "unsplashDescription": "a wooden table and chairs in a room"
+  },
+  "forma-2": {
+    "id": "tRIZDcglZW8",
+    "src": "https://images.unsplash.com/photo-1760276148673-b237716a68b9?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTF8fG1pbmltYWwlMjBjb2ZmZWUlMjBzaG9wJTIwaW50ZXJpb3IlMjB3b29kfGVufDF8fHx8MTc5NDkwNzMyNXww&ixlib=rb-4.1.0",
+    "width": 4918,
+    "height": 6557,
+    "color": "#735940",
+    "credit": {
+      "name": "Alex Naino",
+      "profileUrl": "https://unsplash.com/@alex_naino"
+    },
+    "unsplashDescription": "Modern restaurant interior with wooden tables and chairs"
+  },
+  "forma-3": {
+    "id": "DaZ9SMC7Y48",
+    "src": "https://images.unsplash.com/photo-1667050826750-cf411aff93c6?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTJ8fG1pbmltYWwlMjBjb2ZmZWUlMjBzaG9wJTIwaW50ZXJpb3IlMjB3b29kfGVufDF8fHx8MTc5NDkwNzMyNXww&ixlib=rb-4.1.0",
+    "width": 4298,
+    "height": 4298,
+    "color": "#a68c73",
+    "credit": {
+      "name": "Suhyeon Choi",
+      "profileUrl": "https://unsplash.com/@by_syeoni"
+    },
+    "unsplashDescription": "a room with tables and chairs"
+  },
+  "forma-material": {
+    "id": "70OZTZxPM1k",
+    "src": "https://images.unsplash.com/photo-1603469684216-2ce73e60d7c4?ixid=M3wxMTM2NTcyfDB8MXxhbGx8NjB8fHx8fHwyfHwxNzk0OTA4NjQ5fA&ixlib=rb-4.1.0",
+    "width": 7929,
+    "height": 5289,
+    "color": "#262626",
+    "credit": {
+      "name": "White.Rainforest ™︎ ∙ 易雨白林.",
+      "profileUrl": "https://unsplash.com/@whiterainforest"
+    },
+    "unsplashDescription": "brown tree trunk in close up photography"
   },
   "hero": {
     "id": "BwMXW975CZM",
@@ -23,6 +119,54 @@
     },
     "unsplashDescription": "Modern minimalist open-plan living room with kitchen and dining area"
   },
+  "inline-light": {
+    "id": "2tC0kqPmfIk",
+    "src": "https://images.unsplash.com/photo-1787499684245-dd97b8a3d70d?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTB8fGFyY2hpdGVjdHVyZSUyMGNvbmNyZXRlJTIwbGlnaHQlMjBzaGFkb3clMjBkZXRhaWx8ZW58MXwxfHx8MTc5NDkwNzMyOHww&ixlib=rb-4.1.0",
+    "width": 4462,
+    "height": 6730,
+    "color": "#404026",
+    "credit": {
+      "name": "Maximilian Bungart",
+      "profileUrl": "https://unsplash.com/@hypernature"
+    },
+    "unsplashDescription": "Diagonal shadows cast across a textured concrete surface with circular saw marks"
+  },
+  "inline-materials": {
+    "id": "urgGgiK5ZYM",
+    "src": "https://images.unsplash.com/photo-1788473414174-aa5f78b365ee?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTV8fHRyYXZlcnRpbmUlMjBzdG9uZSUyMHRleHR1cmV8ZW58MXwyfHx8MTc5NDkwNzMyOXww&ixlib=rb-4.1.0",
+    "width": 3265,
+    "height": 3264,
+    "color": "#a68c73",
+    "credit": {
+      "name": "Szcze hoo",
+      "profileUrl": "https://unsplash.com/@szczehoo"
+    },
+    "unsplashDescription": "A wall of rough-hewn rectangular stone blocks with deep mortar joints"
+  },
+  "inline-minimal": {
+    "id": "gJe7bo9mPus",
+    "src": "https://images.unsplash.com/photo-1788546762508-449aec223c16?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MjF8fHdhcm0lMjBtaW5pbWFsaXN0JTIwbGl2aW5nJTIwcm9vbSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzk0OTA3Mjg3fDA&ixlib=rb-4.1.0",
+    "width": 2880,
+    "height": 3840,
+    "color": "#59260c",
+    "credit": {
+      "name": "João Emanuel",
+      "profileUrl": "https://unsplash.com/@jjemanuel"
+    },
+    "unsplashDescription": "A modern living room with wood paneling, a backlit mirror, and marble flooring"
+  },
+  "journal-courtyards": {
+    "id": "QT1C8PbEye4",
+    "src": "https://images.unsplash.com/photo-1758452444410-384567880c7c?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTN8fG1vZGVybiUyMGhvdXNlJTIwZXh0ZXJpb3IlMjBjb25jcmV0ZSUyMHdvb2R8ZW58MXwwfHx8MTc5NDkwNzMyNHww&ixlib=rb-4.1.0",
+    "width": 6852,
+    "height": 4570,
+    "color": "#737359",
+    "credit": {
+      "name": "Rachel Choi",
+      "profileUrl": "https://unsplash.com/@duskshadow"
+    },
+    "unsplashDescription": "Concrete building exterior with grassy courtyard and pathway"
+  },
   "journal-imperfect-materials": {
     "id": "_GaJsGrSXCE",
     "src": "https://images.unsplash.com/photo-1787484537420-12b9115f331e?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8Nnx8dHJhdmVydGluZSUyMHN0b25lJTIwdGV4dHVyZXxlbnwxfDJ8fHwxNzk0OTA3MzI5fDA&ixlib=rb-4.1.0",
@@ -34,6 +178,18 @@
       "profileUrl": "https://unsplash.com/@andywatkins"
     },
     "unsplashDescription": "A textured surface of tan and brown sedimentary rock with swirling patterns"
+  },
+  "journal-joinery": {
+    "id": "iECfMxDSXQc",
+    "src": "https://images.unsplash.com/photo-1679224106445-c2cb3e34a741?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTB8fG9hayUyMHdvb2QlMjBqb2luZXJ5JTIwZGV0YWlsfGVufDF8fHx8MTc5NDkwODU0M3ww&ixlib=rb-4.1.0",
+    "width": 5184,
+    "height": 3888,
+    "color": "#734026",
+    "credit": {
+      "name": "Koa'link",
+      "profileUrl": "https://unsplash.com/@koalink"
+    },
+    "unsplashDescription": "a piece of wood that has been carved into a piece of wood"
   },
   "journal-minimalist-living": {
     "id": "J2EiiT8nhws",
@@ -59,6 +215,102 @@
     },
     "unsplashDescription": "Two textured vases with dry branches near window"
   },
+  "linea-1": {
+    "id": "_kKTH1pEZ-I",
+    "src": "https://images.unsplash.com/photo-1765371514331-9d4e3228eed9?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8NXx8bWluaW1hbCUyMGNvZmZlZSUyMHNob3AlMjBpbnRlcmlvciUyMHdvb2R8ZW58MXx8fHwxNzk0OTA3MzI1fDA&ixlib=rb-4.1.0",
+    "width": 8180,
+    "height": 12113,
+    "color": "#8c5940",
+    "credit": {
+      "name": "Caroline Badran",
+      "profileUrl": "https://unsplash.com/@___atmos"
+    },
+    "unsplashDescription": "Modern interior with warm wood and marble accents"
+  },
+  "linea-2": {
+    "id": "GA2DTxE0uZI",
+    "src": "https://images.unsplash.com/photo-1761330439843-6265ee24856e?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTR8fHdhcm0lMjBtaW5pbWFsaXN0JTIwbGl2aW5nJTIwcm9vbSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzk0OTA3Mjg3fDA&ixlib=rb-4.1.0",
+    "width": 4160,
+    "height": 6240,
+    "color": "#8c8c8c",
+    "credit": {
+      "name": "Caroline Badran",
+      "profileUrl": "https://unsplash.com/@___atmos"
+    },
+    "unsplashDescription": "Modern dining area with wood paneling and artwork"
+  },
+  "linea-3": {
+    "id": "8wfoqYB4LgE",
+    "src": "https://images.unsplash.com/photo-1768946131536-39b5f3ec329d?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTd8fHdhcm0lMjBtaW5pbWFsaXN0JTIwbGl2aW5nJTIwcm9vbSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzk0OTA3Mjg3fDA&ixlib=rb-4.1.0",
+    "width": 4160,
+    "height": 6240,
+    "color": "#260c0c",
+    "credit": {
+      "name": "Caroline Badran",
+      "profileUrl": "https://unsplash.com/@___atmos"
+    },
+    "unsplashDescription": "A textured brown sofa bathed in dramatic sunlight"
+  },
+  "linea-material": {
+    "id": "2mAEDMl63Bg",
+    "src": "https://images.unsplash.com/photo-1765371514777-73aaaab1c6d3?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTN8fG1pbmltYWwlMjBjb2ZmZWUlMjBzaG9wJTIwaW50ZXJpb3IlMjB3b29kfGVufDF8fHx8MTc5NDkwNzMyNXww&ixlib=rb-4.1.0",
+    "width": 8195,
+    "height": 11760,
+    "color": "#8c5940",
+    "credit": {
+      "name": "Caroline Badran",
+      "profileUrl": "https://unsplash.com/@___atmos"
+    },
+    "unsplashDescription": "Woman walking through a modern wooden interior"
+  },
+  "nara-1": {
+    "id": "vJWdL35JXQQ",
+    "src": "https://images.unsplash.com/photo-1675657144172-db4a84e4f896?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTd8fHRyb3BpY2FsJTIwdmlsbGElMjBhcmNoaXRlY3R1cmUlMjBtaW5pbWFsfGVufDF8fHx8MTc5NDkwNzMyN3ww&ixlib=rb-4.1.0",
+    "width": 2582,
+    "height": 3871,
+    "color": "#c0c0c0",
+    "credit": {
+      "name": "Nerissa J",
+      "profileUrl": "https://unsplash.com/@nerissa_j_photography"
+    },
+    "unsplashDescription": "a house with a pool in the middle of it"
+  },
+  "nara-2": {
+    "id": "A7Z5U6LyacA",
+    "src": "https://images.unsplash.com/photo-1692736933760-8a8a9b8c1b6f?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MXx8dHJvcGljYWwlMjB2aWxsYSUyMGFyY2hpdGVjdHVyZSUyMG1pbmltYWx8ZW58MXx8fHwxNzk0OTA3MzI3fDA&ixlib=rb-4.1.0",
+    "width": 8064,
+    "height": 6048,
+    "color": "#d9d9c0",
+    "credit": {
+      "name": "Shawn",
+      "profileUrl": "https://unsplash.com/@shawnanggg"
+    },
+    "unsplashDescription": "a pool with a table and chairs next to it"
+  },
+  "nara-3": {
+    "id": "RMsqAjBXD8w",
+    "src": "https://images.unsplash.com/photo-1756115377696-0bdbf1c21a02?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTV8fHRyb3BpY2FsJTIwdmlsbGElMjBhcmNoaXRlY3R1cmUlMjBtaW5pbWFsfGVufDF8fHx8MTc5NDkwNzMyN3ww&ixlib=rb-4.1.0",
+    "width": 3744,
+    "height": 5616,
+    "color": "#402626",
+    "credit": {
+      "name": "Ann Kolisnyk",
+      "profileUrl": "https://unsplash.com/@anettta"
+    },
+    "unsplashDescription": "Modern walkway leading to infinity pool with tropical plants"
+  },
+  "nara-material": {
+    "id": "bZ6XmLClnvo",
+    "src": "https://images.unsplash.com/photo-1757584004091-0e711b7efdc7?ixid=M3wxMTM2NTcyfDB8MXxhbGx8NDR8fHx8fHwyfHwxNzk0OTA4NjUwfA&ixlib=rb-4.1.0",
+    "width": 2581,
+    "height": 3872,
+    "color": "#40260c",
+    "credit": {
+      "name": "Nerissa J",
+      "profileUrl": "https://unsplash.com/@nerissa_j_photography"
+    },
+    "unsplashDescription": "Close-up of a woven lamp shade with buildings behind"
+  },
   "philosophy": {
     "id": "XgzQqD_FbhM",
     "src": "https://images.unsplash.com/photo-1789385745006-b55a3ef3bb07?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTh8fGFyY2hpdGVjdHVyZSUyMGNvbmNyZXRlJTIwbGlnaHQlMjBzaGFkb3clMjBkZXRhaWx8ZW58MXwxfHx8MTc5NDkwNzMyOHww&ixlib=rb-4.1.0",
@@ -82,6 +334,18 @@
       "profileUrl": "https://unsplash.com/@whiterainforest"
     },
     "unsplashDescription": "a room filled with wooden tables and benches"
+  },
+  "project-linea-hero": {
+    "id": "B74lBYC3PXI",
+    "src": "https://images.unsplash.com/photo-1765371514743-45bd8e6c0a28?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MjN8fHdhcm0lMjBtaW5pbWFsaXN0JTIwbGl2aW5nJTIwcm9vbSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzk0OTA3Mjg3fDA&ixlib=rb-4.1.0",
+    "width": 8132,
+    "height": 11760,
+    "color": "#d9d9d9",
+    "credit": {
+      "name": "Caroline Badran",
+      "profileUrl": "https://unsplash.com/@___atmos"
+    },
+    "unsplashDescription": "Modern office interior with glass walls and plants"
   },
   "project-nara-hero": {
     "id": "7mGOKWOr5F4",
@@ -118,5 +382,209 @@
       "profileUrl": "https://unsplash.com/@timschmidbauer"
     },
     "unsplashDescription": "Sunlight streams into a modern dining room with wooden chairs"
+  },
+  "project-teras-hero": {
+    "id": "e7tWGuFhLu8",
+    "src": "https://images.unsplash.com/photo-1793890779992-19a9834e4c3e?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MTZ8fHx8fHwyfHwxNzk0OTA3NDM2fA&ixlib=rb-4.1.0",
+    "width": 4000,
+    "height": 5000,
+    "color": "#d9d9d9",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "A modern white house with a red accent wall and a swimming pool in the backyard"
+  },
+  "serene-1": {
+    "id": "Uy8Wwg5ptQg",
+    "src": "https://images.unsplash.com/photo-1793891138039-7b19ccff8ff5?ixid=M3wxMTM2NTcyfDB8MXxhbGx8M3x8fHx8fDJ8fDE3OTQ5MDc0MzZ8&ixlib=rb-4.1.0",
+    "width": 6000,
+    "height": 3375,
+    "color": "#f3f3f3",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "A modern house with stone pillars and tall windows surrounded by lush tropical trees"
+  },
+  "serene-2": {
+    "id": "-pk2Wad28lo",
+    "src": "https://images.unsplash.com/photo-1793891137889-edaf17cfa754?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MjF8fHx8fHwyfHwxNzk0OTA3NDM2fA&ixlib=rb-4.1.0",
+    "width": 6000,
+    "height": 3375,
+    "color": "#264026",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "A modern two-story house with a swimming pool and a grassy backyard at dusk"
+  },
+  "serene-3": {
+    "id": "mvLYDIh4Hqs",
+    "src": "https://images.unsplash.com/photo-1793891465716-ece0df7f5e01?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MjR8fHx8fHwyfHwxNzk0OTA3NDM2fA&ixlib=rb-4.1.0",
+    "width": 3977,
+    "height": 4971,
+    "color": "#a6a6a6",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "A white sofa with patterned cushions against a curved stone wall under a floating staircase"
+  },
+  "serene-material": {
+    "id": "fca-KofeA7g",
+    "src": "https://images.unsplash.com/photo-1793891465755-86bd341084e2?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MzB8fHx8fHwyfHwxNzk0OTA3NDM2fA&ixlib=rb-4.1.0",
+    "width": 4000,
+    "height": 5000,
+    "color": "#a6a6a6",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": ""
+  },
+  "service-architecture": {
+    "id": "aGs9_-Xrl88",
+    "src": "https://images.unsplash.com/photo-1587897916568-06872801b3cc?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTB8fG1vZGVybiUyMGhvdXNlJTIwZXh0ZXJpb3IlMjBjb25jcmV0ZSUyMHdvb2R8ZW58MXwwfHx8MTc5NDkwNzMyNHww&ixlib=rb-4.1.0",
+    "width": 4032,
+    "height": 3024,
+    "color": "#73a6d9",
+    "credit": {
+      "name": "Vincent Alauze",
+      "profileUrl": "https://unsplash.com/@vince0296"
+    },
+    "unsplashDescription": "white concrete building near green trees under white clouds during daytime"
+  },
+  "service-commercial": {
+    "id": "HJmQbYvWLGk",
+    "src": "https://images.unsplash.com/photo-1779010386074-eb3bccf1d73f?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MjR8fG1pbmltYWwlMjBjb2ZmZWUlMjBzaG9wJTIwaW50ZXJpb3IlMjB3b29kfGVufDF8fHx8MTc5NDkwNzMyNXww&ixlib=rb-4.1.0",
+    "width": 6691,
+    "height": 4428,
+    "color": "#c0c0c0",
+    "credit": {
+      "name": "Wesley Shen",
+      "profileUrl": "https://unsplash.com/@wesleyshen"
+    },
+    "unsplashDescription": "Modern cafe interior with bar and seating"
+  },
+  "service-interiors": {
+    "id": "rEJxpBskj3Q",
+    "src": "https://images.unsplash.com/photo-1564078516393-cf04bd966897?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8Nnx8d2FybSUyMG1pbmltYWxpc3QlMjBsaXZpbmclMjByb29tJTIwbmF0dXJhbCUyMGxpZ2h0fGVufDF8MXx8fDE3OTQ5MDcyODd8MA&ixlib=rb-4.1.0",
+    "width": 3648,
+    "height": 5472,
+    "color": "#262626",
+    "credit": {
+      "name": "Roberto Nickson",
+      "profileUrl": "https://unsplash.com/@rpnickson"
+    },
+    "unsplashDescription": "gray padded chaise couch beside window"
+  },
+  "service-visualization": {
+    "id": "opxKbif4028",
+    "src": "https://images.unsplash.com/photo-1728245020647-44a56971b830?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTF8fGFyY2hpdGVjdHVyYWwlMjBtb2RlbCUyMHNjYWxlJTIwd29vZHxlbnwxfHx8fDE3OTQ5MDg1NDF8MA&ixlib=rb-4.1.0",
+    "width": 6240,
+    "height": 4160,
+    "color": "#a6a6a6",
+    "credit": {
+      "name": "Ksenia Obukhova",
+      "profileUrl": "https://unsplash.com/@fez_wee"
+    },
+    "unsplashDescription": "A wooden model of a house on a table"
+  },
+  "solace-1": {
+    "id": "caA5D7QCHyA",
+    "src": "https://images.unsplash.com/photo-1772442363851-738a548f6c5c?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTF8fHdhcm0lMjBtaW5pbWFsaXN0JTIwbGl2aW5nJTIwcm9vbSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzk0OTA3Mjg3fDA&ixlib=rb-4.1.0",
+    "width": 4160,
+    "height": 6240,
+    "color": "#735926",
+    "credit": {
+      "name": "Tim Schmidbauer",
+      "profileUrl": "https://unsplash.com/@timschmidbauer"
+    },
+    "unsplashDescription": "Sunlight streams across a dining set with chairs"
+  },
+  "solace-2": {
+    "id": "4EAsqbh1pt4",
+    "src": "https://images.unsplash.com/photo-1792498599080-cddbc3adaf7f?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MjZ8fHx8fHwyfHwxNzk0OTA4NTM3fA&ixlib=rb-4.1.0",
+    "width": 5118,
+    "height": 7677,
+    "color": "#8c7359",
+    "credit": {
+      "name": "Tim Schmidbauer",
+      "profileUrl": "https://unsplash.com/@timschmidbauer"
+    },
+    "unsplashDescription": "A wooden dining table with a vase of flowers beside a tall shelving unit in a sunlit room"
+  },
+  "solace-3": {
+    "id": "xAO2HeAjXeU",
+    "src": "https://images.unsplash.com/photo-1792653039636-468c6961adbd?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MjV8fHx8fHwyfHwxNzk0OTA4NTM3fA&ixlib=rb-4.1.0",
+    "width": 5037,
+    "height": 7555,
+    "color": "#8c7359",
+    "credit": {
+      "name": "Tim Schmidbauer",
+      "profileUrl": "https://unsplash.com/@timschmidbauer"
+    },
+    "unsplashDescription": "A steaming yellow ceramic bowl on a table in soft warm light"
+  },
+  "solace-material": {
+    "id": "CD-X0KwUNYU",
+    "src": "https://images.unsplash.com/photo-1772442364436-6ee6e42302a2?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8OXx8d2FybSUyMG1pbmltYWxpc3QlMjBsaXZpbmclMjByb29tJTIwbmF0dXJhbCUyMGxpZ2h0fGVufDF8MXx8fDE3OTQ5MDcyODd8MA&ixlib=rb-4.1.0",
+    "width": 4160,
+    "height": 6240,
+    "color": "#a68c73",
+    "credit": {
+      "name": "Tim Schmidbauer",
+      "profileUrl": "https://unsplash.com/@timschmidbauer"
+    },
+    "unsplashDescription": "Warm sunlight streams across a wooden cabinet and floor"
+  },
+  "teras-1": {
+    "id": "gEyRhpu-wWs",
+    "src": "https://images.unsplash.com/photo-1793891546350-9b3acdf35b1c?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MTV8fHx8fHwyfHwxNzk0OTA3NDM2fA&ixlib=rb-4.1.0",
+    "width": 3950,
+    "height": 4938,
+    "color": "#8ca6f3",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "Two lounge chairs on a wooden deck beside a swimming pool and hot tub"
+  },
+  "teras-2": {
+    "id": "B-EVKQHnvpY",
+    "src": "https://images.unsplash.com/photo-1793890779973-7b1544b91fdf?ixid=M3wxMTM2NTcyfDB8MXxhbGx8Mjh8fHx8fHwyfHwxNzk0OTA3NDM2fA&ixlib=rb-4.1.0",
+    "width": 3709,
+    "height": 4636,
+    "color": "#d9d9d9",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "Four beige lounge chairs on a grassy lawn beside a modern house with red tile walls"
+  },
+  "teras-3": {
+    "id": "6mniw4I8IaE",
+    "src": "https://images.unsplash.com/photo-1793891703831-3aea75f28aed?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MTd8fHx8fHwyfHwxNzk0OTA3NDM2fA&ixlib=rb-4.1.0",
+    "width": 3790,
+    "height": 4737,
+    "color": "#a6c0f3",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "A modern white building with a glass balcony against a clear blue sky"
+  },
+  "teras-material": {
+    "id": "eC3EWoRNpGo",
+    "src": "https://images.unsplash.com/photo-1793891465714-660bb97ef923?ixid=M3wxMTM2NTcyfDB8MXxhbGx8MjZ8fHx8fHwyfHwxNzk0OTA3NDM2fA&ixlib=rb-4.1.0",
+    "width": 3725,
+    "height": 4656,
+    "color": "#595940",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "Green vines with heart-shaped leaves growing over a textured stone wall"
   }
 }

@@ -16,17 +16,20 @@ const LIBRARY = path.join(ROOT, 'src', 'data', 'photo-library.json')
 
 const key = process.env.UNSPLASH_ACCESS_KEY
 if (!key || key === 'paste_your_access_key_here') {
-  console.error('UNSPLASH_ACCESS_KEY is missing in .env.local')
-  process.exit(1)
+  throw new Error('UNSPLASH_ACCESS_KEY is missing in .env.local')
 }
+
+process.on('uncaughtException', (err) => {
+  console.error(err.message)
+  process.exitCode = 1
+})
 
 async function api(pathname) {
   const res = await fetch(`${API}${pathname}`, { headers: { Authorization: `Client-ID ${key}`, 'Accept-Version': 'v1' } })
   const remaining = res.headers.get('x-ratelimit-remaining')
   if (!res.ok) {
-    console.error(`HTTP ${res.status} for ${pathname.split('?')[0]} (rate limit remaining: ${remaining})`)
-    console.error((await res.text()).slice(0, 300))
-    process.exit(1)
+    // Throw instead of process.exit(): exiting with a fetch still open crashes libuv on Windows.
+    throw new Error(`HTTP ${res.status} for ${pathname.split('?')[0]} (rate limit remaining: ${remaining}): ${(await res.text()).slice(0, 200)}`)
   }
   return { data: await res.json(), remaining, limit: res.headers.get('x-ratelimit-limit') }
 }
