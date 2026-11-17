@@ -1,6 +1,13 @@
 import type { Article, Img } from '@/data/types'
 import type { Ratio } from '@/components/ui/Plate'
 
+/**
+ * sizes hint for a plate spanning the full content width. Mirrors the page frame in globals.css:
+ * --content-max (82.5rem = 1320px) and --page-margin (1.25rem / 2rem / 3.75rem). Update both together.
+ */
+export const CONTENT_WIDTH_SIZES =
+  '(width >= 90rem) 1320px, (width >= 64rem) calc(100vw - 7.5rem), (width >= 48rem) calc(100vw - 4rem), calc(100vw - 2.5rem)'
+
 /** Portrait sources go in a 4:5 frame, landscape ones in 3:2, so crops never cut away most of a photo. */
 export function ratioFor(image: Img): Ratio {
   return image.width > image.height * 1.1 ? '3/2' : '4/5'
@@ -8,7 +15,9 @@ export function ratioFor(image: Img): Ratio {
 
 /** A 1200×630 JPEG crop for Open Graph, served by Unsplash's CDN (crawlers don't accept AVIF). */
 export function ogImages(image: Img) {
-  return [{ url: `${image.src}&w=1200&h=630&fit=crop&fm=jpg&q=75`, width: 1200, height: 630, alt: image.alt }]
+  const url = new URL(image.src)
+  for (const [k, v] of Object.entries({ w: '1200', h: '630', fit: 'crop', fm: 'jpg', q: '75' })) url.searchParams.set(k, v)
+  return [{ url: url.toString(), width: 1200, height: 630, alt: image.alt }]
 }
 
 const WORDS_PER_MINUTE = 220

@@ -23,7 +23,11 @@ export default function ProjectsPage() {
           </>
         }
       />
-      <section aria-label="Project gallery" className="px-page pb-section">
+      <section aria-labelledby="gallery-title" className="px-page pb-section">
+        {/* Keeps the outline h1 > h2 > h3 for the project titles; the filter bar already labels the section visually. */}
+        <h2 id="gallery-title" className="sr-only">
+          Project gallery
+        </h2>
         <Suspense fallback={<ProjectFilterView projects={projects} categories={categories} active="All" />}>
           <ProjectFilter projects={projects} categories={categories} />
         </Suspense>

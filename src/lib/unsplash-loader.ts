@@ -4,11 +4,8 @@ import type { ImageLoaderProps } from 'next/image'
 
 const UNSPLASH_ORIGIN = 'https://images.unsplash.com/'
 
-/**
- * next/image loader for hotlinked Unsplash photos. `src` is the photo's `urls.raw` value from the API,
- * which keeps its `ixid` tracking parameter; Unsplash's CDN handles the width, quality and format
- * (auto=format serves AVIF or WebP when the browser accepts them).
- */
+// `src` is the API's urls.raw, which must keep its ixid tracking parameter.
+// Unsplash's CDN does the resizing; auto=format serves AVIF or WebP where accepted.
 export default function unsplashLoader({ src, width, quality }: ImageLoaderProps) {
   if (!src.startsWith(UNSPLASH_ORIGIN)) return src
 

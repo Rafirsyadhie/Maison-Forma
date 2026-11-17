@@ -5,7 +5,9 @@ import { Plate } from '@/components/ui/Plate'
 import { FadeIn, RevealLines } from '@/components/ui/Reveal'
 import { TextLink } from '@/components/ui/TextLink'
 import { photo } from '@/data/photos'
+import { site } from '@/data/site'
 import { cn } from '@/lib/cn'
+import { CONTENT_WIDTH_SIZES } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -36,7 +38,7 @@ export default function AboutPage() {
     <>
       <PageIntro
         eyebrow="About the studio"
-        title="Spaces shaped with intention."
+        title={site.tagline}
         lead={
           <>
             <p>Maison Forma is a conceptual architecture and interior design studio in Jakarta, working on homes, hospitality and commercial spaces.</p>
@@ -51,7 +53,7 @@ export default function AboutPage() {
         eager
         image={photo('about-1', 'Earthy timber structure with a curved stair and potted plants under a deep roof.')}
         ratio="16/9"
-        sizes="100vw"
+        sizes={CONTENT_WIDTH_SIZES}
         label="Plate 01"
         caption="Timber, earth and shade"
         className="px-page"

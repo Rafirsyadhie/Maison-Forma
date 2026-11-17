@@ -32,11 +32,8 @@ const labels: Record<Field, string> = {
   message: 'About your project',
 }
 
-/**
- * Demonstration inquiry form. It validates on blur and on submit, and never pretends to send:
- * there is no backend, and the success state says so. If NEXT_PUBLIC_CONTACT_EMAIL is set on a
- * real deployment, the success state also offers to open the visitor's email app.
- */
+// Demonstration form: there is no backend, so success says nothing was sent.
+// NEXT_PUBLIC_CONTACT_EMAIL, when set, adds an "open in your email app" fallback.
 export function ContactForm() {
   const id = useId()
   const [values, setValues] = useState<Values>(empty)
@@ -141,8 +138,10 @@ export function ContactForm() {
       </p>
 
       {submitted && shownErrors.length > 0 ? (
-        <div ref={summaryRef} tabIndex={-1} role="alert" className="mt-8 border-2 border-ink p-5 outline-none">
-          <p className="flex items-center gap-2 text-small font-medium">
+        // Focus moves here on a failed submit, which is what announces it; no live role, so it isn't
+        // re-announced while the visitor fixes fields.
+        <div ref={summaryRef} tabIndex={-1} aria-labelledby={`${id}-summary-title`} className="mt-8 border-2 border-ink p-5 outline-none">
+          <p id={`${id}-summary-title`} className="flex items-center gap-2 text-small font-medium">
             <AlertCircle aria-hidden="true" strokeWidth={1.5} className="size-4" />
             {shownErrors.length === 1 ? 'One field needs attention' : `${shownErrors.length} fields need attention`}
           </p>

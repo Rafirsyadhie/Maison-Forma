@@ -5,12 +5,8 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { duration, ease, inView } from '@/lib/motion'
 
-/*
-  Scroll reveals for content below the fold. Above-the-fold intro motion uses the CSS
-  animate-* utilities instead, so it doesn't wait for hydration.
-  Every animated element carries data-reveal: under prefers-reduced-motion, globals.css
-  overrides Motion's inline styles and the content simply appears.
-*/
+// Below-the-fold reveals only; above-the-fold intros use CSS so they don't wait for hydration.
+// data-reveal lets globals.css (reduced motion) and the layout's <noscript> rule show content at once.
 
 const lineVariants = {
   hidden: { y: '105%' },

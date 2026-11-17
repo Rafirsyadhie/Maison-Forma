@@ -12,11 +12,8 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-/**
- * Sticky header. At the top it sits on the page ground with no edge; once scrolled it gains a solid
- * ground and a hairline. Below 768px the links move into a full-screen menu built on the native
- * <dialog> element, which provides the focus trap, Escape to close and an inert page behind it.
- */
+// Below 768px the links move into a native <dialog>, which supplies the focus trap, Escape and the
+// inert page behind it.
 export function Header() {
   const pathname = usePathname()
   const scrolled = useScrolled(16)
@@ -41,6 +38,11 @@ export function Header() {
   useEffect(() => {
     document.documentElement.style.overflow = open ? 'hidden' : ''
   }, [open])
+
+  // Any route change (including the browser's back/forward gesture) closes the menu.
+  useEffect(() => {
+    dialogRef.current?.close()
+  }, [pathname])
 
   // Close the menu if the viewport grows past the mobile breakpoint while it is open.
   useEffect(() => {

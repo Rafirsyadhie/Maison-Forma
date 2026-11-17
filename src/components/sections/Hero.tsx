@@ -5,11 +5,8 @@ import { photo } from '@/data/photos'
 
 const lines = ['A thoughtful', 'approach to', 'living.']
 
-/**
- * 5:7 split from 1024px: text left, photograph bleeding to the right edge and capped to the viewport
- * height so the CTAs stay in the first screen. Stacks below 1024px. Intro motion is CSS, so it starts
- * at first paint instead of waiting for hydration.
- */
+// The photo is capped to the viewport height so the CTAs stay in the first screen.
+// Intro motion is CSS, so it starts at first paint rather than after hydration.
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="pl-page grid gap-y-10 pt-6 pb-16 md:pb-24 lg:grid-cols-12 lg:gap-x-[var(--gutter)] lg:pt-2">

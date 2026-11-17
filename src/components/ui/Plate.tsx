@@ -20,8 +20,7 @@ const ratioClass: Record<Ratio, string> = {
 }
 
 type PlateProps = {
-  /** Omit only while photography is still being sourced: the frame then says so instead of faking an image. */
-  image?: Img
+  image: Img
   ratio: Ratio
   /** Rendered width hint for responsive srcset, e.g. "(width >= 64rem) 58vw, 100vw" */
   sizes: string
@@ -62,7 +61,7 @@ export function Plate({
   className,
   frameClassName,
 }: PlateProps) {
-  let photo: ReactNode = image ? (
+  let photo: ReactNode = (
     <Image
       src={image.src}
       alt={image.alt}
@@ -72,16 +71,14 @@ export function Plate({
       fetchPriority={eager ? 'high' : undefined}
       className="object-cover transition-[scale] duration-[350ms] ease-editorial group-hover/card:scale-[1.03] group-focus-within/card:scale-[1.03]"
     />
-  ) : (
-    // Sand frame with Charcoal text (7.4:1) regardless of the section ground.
-    <span className="absolute inset-0 grid place-items-center text-meta text-charcoal">Photograph pending</span>
   )
 
-  if (parallax && image) photo = <Parallax>{photo}</Parallax>
+  if (parallax) photo = <Parallax>{photo}</Parallax>
   if (reveal && !eager) photo = <ImageReveal>{photo}</ImageReveal>
 
-  const frameClass = cn('relative block w-full overflow-hidden bg-sand', ratioClass[ratio], eager && 'animate-clip-up', frameClassName)
-  const frameStyle = image ? { backgroundColor: image.color } : undefined
+  // The photo's dominant colour fills the frame while it loads.
+  const frameClass = cn('relative block w-full overflow-hidden', ratioClass[ratio], eager && 'animate-clip-up', frameClassName)
+  const frameStyle = { backgroundColor: image.color }
 
   return (
     <figure className={cn(href && 'group/card', className)}>
@@ -95,15 +92,14 @@ export function Plate({
         </div>
       )}
 
-      {label || caption || image ? (
-        <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-meta text-ink-muted">
-          <div>
-            {label ? <span className="mr-2 tracking-[0.06em] text-ink uppercase">{label}</span> : null}
-            {caption}
-          </div>
-          {image ? <Credit credit={image.credit} /> : null}
-        </figcaption>
-      ) : null}
+      {/* Every photograph carries its Unsplash credit, so the caption is always present. */}
+      <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-meta text-ink-muted">
+        <div>
+          {label ? <span className="mr-2 tracking-[0.06em] text-ink uppercase">{label}</span> : null}
+          {caption}
+        </div>
+        <Credit credit={image.credit} />
+      </figcaption>
     </figure>
   )
 }

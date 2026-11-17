@@ -6,8 +6,6 @@ export const duration = {
   text: 0.7,
   image: 0.95,
   reveal: 0.6,
-  hover: 0.3,
-  page: 0.4,
 } as const
 
 /** Scroll reveals fire once, when the element is a little way into the viewport. */

@@ -3,11 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ProjectCard } from '@/components/projects/ProjectCard'
 import { ProjectPager } from '@/components/projects/ProjectPager'
-import { Plate } from '@/components/ui/Plate'
+import { Plate, type Ratio } from '@/components/ui/Plate'
 import { FadeIn } from '@/components/ui/Reveal'
 import { adjacentProjects, getProject, projects, relatedProjects } from '@/data/projects'
 import { cn } from '@/lib/cn'
-import { ogImages, ratioFor } from '@/lib/content'
+import { CONTENT_WIDTH_SIZES, ogImages, ratioFor } from '@/lib/content'
 
 export const dynamicParams = false
 
@@ -25,13 +25,28 @@ export async function generateMetadata({ params }: PageProps<'/projects/[slug]'>
   }
 }
 
-// Gallery slots adapt to each photo's orientation: landscape photos take the wider spans.
-const slotClass = (landscape: boolean, slot: number) =>
-  [
-    landscape ? 'col-span-4 md:col-span-8 lg:col-span-7' : 'col-span-4 md:col-span-5 lg:col-span-5',
-    'col-span-4 md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-9 lg:mt-40',
-    landscape ? 'col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-3' : 'col-span-4 md:col-span-5 md:col-start-2 lg:col-span-4 lg:col-start-3',
-  ][slot]
+type Slot = { ratio: Ratio; className: string; sizes: string }
+
+// Gallery slots: landscape photos take the wider spans. Each slot carries its ratio, columns and a
+// sizes hint capped at the 1320px content width (7 of 12 columns ~ 760px, 5 ~ 540px, 4 ~ 430px).
+const wide = '(width >= 90rem) 760px, (width >= 64rem) 54vw, 100vw'
+const medium = '(width >= 90rem) 540px, (width >= 64rem) 38vw, (width >= 48rem) 62vw, 100vw'
+const narrow = '(width >= 90rem) 430px, (width >= 64rem) 30vw, (width >= 48rem) 62vw, 100vw'
+
+const middle: Slot = { ratio: '4/5', className: 'col-span-4 md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-9 lg:mt-40', sizes: narrow }
+
+const gallerySlots: { landscape: Slot; portrait: Slot }[] = [
+  {
+    landscape: { ratio: '3/2', className: 'col-span-4 md:col-span-8 lg:col-span-7', sizes: wide },
+    portrait: { ratio: '4/5', className: 'col-span-4 md:col-span-5 lg:col-span-5', sizes: medium },
+  },
+  // The middle plate is always tall and dropped below its neighbour's top edge, whatever the photo.
+  { landscape: middle, portrait: middle },
+  {
+    landscape: { ratio: '3/2', className: 'col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-3', sizes: wide },
+    portrait: { ratio: '4/5', className: 'col-span-4 md:col-span-5 md:col-start-2 lg:col-span-4 lg:col-start-3', sizes: narrow },
+  },
+]
 
 export default async function ProjectPage({ params }: PageProps<'/projects/[slug]'>) {
   const project = getProject((await params).slug)
@@ -80,7 +95,7 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
         eager
         image={project.hero}
         ratio="16/9"
-        sizes="100vw"
+        sizes={CONTENT_WIDTH_SIZES}
         label="Plate 01"
         caption={project.heroCaption}
         className="px-page mt-12 md:mt-16"
@@ -111,17 +126,17 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
       <section aria-label="Gallery" className="px-page pb-section">
         <div className="grid-editorial gap-y-14 md:gap-y-20">
           {project.gallery.map((item, i) => {
-            const ratio = ratioFor(item.image)
+            const slot = gallerySlots[i]![ratioFor(item.image) === '3/2' ? 'landscape' : 'portrait']
             return (
               <Plate
                 key={item.image.id}
                 reveal
                 image={item.image}
-                ratio={i === 1 ? '4/5' : ratio}
-                sizes="(width >= 64rem) 55vw, 100vw"
+                ratio={slot.ratio}
+                sizes={slot.sizes}
                 label={`Plate ${String(i + 2).padStart(2, '0')}`}
                 caption={item.caption}
-                className={slotClass(ratio === '3/2', i)}
+                className={slot.className}
               />
             )
           })}

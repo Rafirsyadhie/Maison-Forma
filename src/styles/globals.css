@@ -1,11 +1,7 @@
 @import 'tailwindcss';
 
-/*
-  Maison Forma design tokens.
-  Raw brand colors appear only in this block. Components use the semantic roles
-  (ground, ink, ink-muted, rule) so a section can change its ground without
-  breaking contrast. Measured pairings are recorded in docs/plan.md, section 4.3.
-*/
+/* Raw brand colours live only here; components use the semantic roles so grounds can change safely.
+   Measured contrast pairings: docs/plan.md, section 4.3. */
 @theme static {
   --color-limestone: #f3efe8;
   --color-ivory: #e7dfd2;
@@ -125,11 +121,8 @@
   color: var(--ink);
 }
 
-/*
-  Page frame: 20px margins on mobile, 32px on tablet, 60px from 1024px, content capped at 1320px.
-  Padding is computed from 100% of the full-width parent, never 100vw, so the scrollbar can't
-  cause horizontal overflow. pl-page alone lets content bleed to the right viewport edge.
-*/
+/* Padding uses 100% of the full-width parent, never 100vw, so the scrollbar can't cause overflow.
+   pl-page alone lets content bleed to the right viewport edge. */
 @utility px-page {
   padding-inline: max(var(--page-margin), calc((100% - var(--content-max)) / 2));
 }
@@ -243,11 +236,8 @@
   }
 }
 
-/*
-  Route change: the old page fades out (150ms), the new one fades in with a 12px rise (300ms, starting
-  at 100ms). Total about 400ms, inside the brief's 350-500ms. Crossfade, not a slide: it says "next
-  page" without sweeping content across the screen. The header keeps its place as the anchor.
-*/
+/* Route change: a ~400ms crossfade (brief: 350-500ms). No slide, so content never sweeps across the
+   screen; the header stays put as the anchor. */
 ::view-transition {
   pointer-events: none;
 }

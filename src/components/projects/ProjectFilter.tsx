@@ -3,28 +3,12 @@
 import type { Route } from 'next'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { ViewTransition } from 'react'
+import { recipeSlot } from '@/components/projects/gallery-recipe'
 import { ProjectCard } from '@/components/projects/ProjectCard'
-import type { Ratio } from '@/components/ui/Plate'
 import type { Project, ProjectCategory } from '@/data/types'
 import { cn } from '@/lib/cn'
 
 type Option = 'All' | ProjectCategory
-
-// The asymmetric gallery repeats every four plates: wide lead, dropped tall plate, square, offset landscape.
-const recipe: { ratio: Ratio; className: string; sizes: string }[] = [
-  { ratio: '16/9', className: 'col-span-4 md:col-span-8 lg:col-span-8', sizes: '(width >= 64rem) 62vw, 100vw' },
-  {
-    ratio: '4/5',
-    className: 'col-span-4 md:col-span-4 md:col-start-5 lg:col-span-4 lg:col-start-9 lg:mt-40',
-    sizes: '(width >= 64rem) 30vw, (width >= 48rem) 50vw, 100vw',
-  },
-  { ratio: '1/1', className: 'col-span-4 md:col-span-4 lg:col-span-5 lg:col-start-2', sizes: '(width >= 64rem) 38vw, (width >= 48rem) 50vw, 100vw' },
-  {
-    ratio: '3/2',
-    className: 'col-span-4 md:col-span-6 md:col-start-3 lg:col-span-6 lg:col-start-7 lg:mt-32',
-    sizes: '(width >= 64rem) 46vw, (width >= 48rem) 75vw, 100vw',
-  },
-]
 
 type ViewProps = {
   projects: Project[]
@@ -87,7 +71,7 @@ export function ProjectFilterView({ projects, categories, active, onChoose }: Vi
       ) : (
         <div className="grid-editorial mt-12 gap-y-14 md:mt-16 md:gap-y-20">
           {visible.map((project, i) => {
-            const slot = recipe[i % recipe.length]!
+            const slot = recipeSlot(i)
             return (
               <ProjectCard
                 key={project.slug}

@@ -3,11 +3,8 @@
 import { m, useScroll, useTransform } from 'motion/react'
 import { useRef, type ReactNode } from 'react'
 
-/**
- * Moves its content a few percent against the scroll while the frame crosses the viewport.
- * The content is oversized by 16% so the frame never shows an edge. data-reveal lets the
- * reduced-motion rule in globals.css cancel the transform.
- */
+// Content is oversized by 16% so the moving image never shows an edge.
+// data-reveal lets the reduced-motion rule in globals.css cancel the transform.
 export function Parallax({ children, strength = 6 }: { children: ReactNode; strength?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })

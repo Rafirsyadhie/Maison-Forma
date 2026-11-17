@@ -4,11 +4,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
-/**
- * Editorial CTA for moving to another page. The arrow marks page-to-page navigation, so it only
- * appears here, not on every control. The underline carries the Taupe accent and darkens on hover
- * while the arrow nudges forward.
- */
+// The arrow marks page-to-page navigation, so it appears here and on no other control.
 export function TextLink({ href, children, className }: { href: Route; children: ReactNode; className?: string }) {
   return (
     <Link

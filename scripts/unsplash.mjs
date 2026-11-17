@@ -51,12 +51,16 @@ function summarize(p) {
   }
 }
 
+// API text goes into a local HTML file, so escape it before writing.
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+
 function writeSheet(name, photos) {
   mkdirSync(CACHE, { recursive: true })
   writeFileSync(path.join(CACHE, `${name}.json`), JSON.stringify(photos, null, 2))
   const cells = photos
     .map(
-      (p, i) => `<figure><img src="${p.small}" alt=""><figcaption><b>${i + 1}</b> ${p.id} · ${p.width}×${p.height} · ${p.user.username}<br>${p.description.slice(0, 70)}</figcaption></figure>`,
+      (p, i) =>
+        `<figure><img src="${esc(p.small)}" alt=""><figcaption><b>${i + 1}</b> ${esc(p.id)} · ${p.width}×${p.height} · ${esc(p.user.username)}<br>${esc(p.description.slice(0, 70))}</figcaption></figure>`,
     )
     .join('\n')
   const html = `<!doctype html><meta charset="utf-8"><style>
@@ -83,6 +87,13 @@ function findCached(id) {
 }
 
 const [cmd, ...args] = process.argv.slice(2)
+
+// Each command's required arguments; a missing one would otherwise become the string "undefined"
+// and spend a rate-limited request.
+const required = { search: 1, user: 1, pick: 2 }
+if (required[cmd] && args.length < required[cmd]) {
+  throw new Error(`"${cmd}" needs ${required[cmd]} argument(s); see the usage at the top of the file`)
+}
 
 if (cmd === 'check') {
   const { data, remaining, limit } = await api('/search/photos?query=interior&per_page=1')

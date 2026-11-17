@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
+import { preconnect } from 'react-dom'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { MotionProvider } from '@/components/MotionProvider'
@@ -40,8 +41,18 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  // Every photograph is served by Unsplash's CDN; opening the connection early shortens the hero's LCP.
+  preconnect('https://images.unsplash.com')
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
+      <head>
+        {/* Scroll reveals start hidden through Motion's inline styles; without JavaScript, show everything. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: '<style>[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}</style>',
+          }}
+        />
+      </head>
       <body>
         <a
           href="#main"
