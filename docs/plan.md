@@ -1,6 +1,6 @@
 # Maison Forma: Phase 0 audit and implementation plan
 
-Prepared 2026-11-17. Status: Phase 0 complete, waiting for approval before Phase 1.
+Prepared 2026-11-17. Status: Phases 0 to 6 complete (deployment not started). The build log is near the end of this file.
 
 ## 1. Decisions already made (2026-11-17)
 
@@ -337,6 +337,21 @@ Deliberately not added: shadcn/Radix, GSAP, Lenis, clsx/tailwind-merge (a 3-line
   - Forma Coffee House and Nara Retreat galleries mix photographers in one palette, because neither photographer has a single-place series. Every photo keeps its own credit.
   - The project filter uses `useSearchParams` inside `<Suspense>`, with the static gallery as the fallback.
   - The contact form is a demonstration: client-side validation, an error summary, and a success state that says nothing was sent.
+
+- **Phase 4 (2026-11-17):** motion.
+  - Route crossfade through React `ViewTransition` (150ms out, 300ms in), with the header anchored.
+  - Project filter crossfades its grid on the same route.
+  - Press 150ms, photo hover 350ms, mobile menu 320ms.
+  - Reading content no longer animates. Verified with recorded video.
+- **Phase 5 (2026-11-17):** QA.
+  - axe 0 violations on 72 page loads.
+  - Lighthouse: mobile 92-94, desktop 99-100, accessibility 100.
+  - Code-review fixes: no-JS content visible, menu closes on browser back, focused error summary without a live role, preconnect, accurate image `sizes`, dead code removed.
+- **Phase 6 (2026-11-17):** polish and documentation.
+  - Shared warm-neutral photo grade.
+  - Default Open Graph and Twitter metadata, `robots.ts` (noindex by default) and `sitemap.ts`.
+  - README with content, photo, environment and Vercel instructions.
+  - Not deployed: deployment waits for explicit authorization.
 
 ## 11. Defaults I'll apply unless you object
 

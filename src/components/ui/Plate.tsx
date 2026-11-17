@@ -69,7 +69,8 @@ export function Plate({
       sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
-      className="object-cover transition-[scale] duration-[350ms] ease-editorial group-hover/card:scale-[1.03] group-focus-within/card:scale-[1.03]"
+      // A light, shared warm-neutral grade so photos from different photographers read as one set.
+      className="object-cover [filter:saturate(0.86)_sepia(0.06)] transition-[scale] duration-[350ms] ease-editorial group-hover/card:scale-[1.03] group-focus-within/card:scale-[1.03]"
     />
   )
 

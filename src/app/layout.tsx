@@ -5,6 +5,10 @@ import { preconnect } from 'react-dom'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { MotionProvider } from '@/components/MotionProvider'
+import { photo } from '@/data/photos'
+import { site } from '@/data/site'
+import { ogImages } from '@/lib/content'
+import { allowIndexing, siteUrl } from '@/lib/env'
 import '@/styles/globals.css'
 
 // Both are variable fonts: one file per style instead of one per weight. Self-hosted at build time.
@@ -21,9 +25,13 @@ const dmSans = DM_Sans({
   variable: '--font-dm-sans',
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
-// Maison Forma is fictional, so search indexing stays off unless a deployment opts in.
-const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true'
+const description =
+  'Maison Forma is a conceptual architecture and interior design studio in Jakarta, presented as a design portfolio piece. Spaces shaped with intention.'
+
+// Share image for pages without their own (project and article pages set theirs).
+const defaultShareImage = ogImages(
+  photo('hero', 'Open-plan living space with a white sofa, a travertine kitchen counter and a wooden dining table.'),
+)
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,8 +39,15 @@ export const metadata: Metadata = {
     default: 'Maison Forma · Architecture and Interior Design',
     template: '%s · Maison Forma',
   },
-  description:
-    'Maison Forma is a conceptual architecture and interior design studio in Jakarta, presented as a design portfolio piece. Spaces shaped with intention.',
+  description,
+  openGraph: {
+    type: 'website',
+    siteName: site.name,
+    locale: 'en_US',
+    description,
+    images: defaultShareImage,
+  },
+  twitter: { card: 'summary_large_image' },
   robots: allowIndexing ? undefined : { index: false, follow: false },
 }
 
