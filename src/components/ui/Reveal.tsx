@@ -21,18 +21,21 @@ const lineVariants = {
 export function RevealLines({
   lines,
   as: Tag = 'h2',
+  id,
   className,
   delay = 0,
   stagger = 0.08,
 }: {
   lines: ReactNode[]
   as?: 'h1' | 'h2' | 'h3' | 'p'
+  /** For aria-labelledby on the surrounding section */
+  id?: string
   className?: string
   delay?: number
   stagger?: number
 }) {
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       <m.span className="block" initial="hidden" whileInView="shown" viewport={inView}>
         {lines.map((line, i) => (
           // The bottom padding keeps descenders from being cut off by the clip.
@@ -78,6 +81,21 @@ export function FadeIn({
     >
       {children}
     </Component>
+  )
+}
+
+/** A hairline that draws from left to right when it enters the view (the Approach timeline). */
+export function DrawLine({ className, delay = 0 }: { className?: string; delay?: number }) {
+  return (
+    <m.span
+      data-reveal
+      aria-hidden="true"
+      className={cn('block h-px origin-left', className)}
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={inView}
+      transition={{ duration: 1.4, ease, delay }}
+    />
   )
 }
 

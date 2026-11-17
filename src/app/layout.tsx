@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
+import { Footer } from '@/components/layout/Footer'
+import { Header } from '@/components/layout/Header'
 import { MotionProvider } from '@/components/MotionProvider'
 import '@/styles/globals.css'
 
@@ -48,7 +50,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <MotionProvider>
+          <Header />
           <main id="main">{children}</main>
+          <Footer />
         </MotionProvider>
       </body>
     </html>
