@@ -1,0 +1,122 @@
+{
+  "contact-cta": {
+    "id": "PYL_nO-0ZjE",
+    "src": "https://images.unsplash.com/photo-1697538022262-7eb736179973?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MjN8fG1vZGVybiUyMGhvdXNlJTIwZXh0ZXJpb3IlMjBjb25jcmV0ZSUyMHdvb2R8ZW58MXwwfHx8MTc5NDkwNzMyNHww&ixlib=rb-4.1.0",
+    "width": 4096,
+    "height": 2416,
+    "color": "#8cc0d9",
+    "credit": {
+      "name": "Creatopy",
+      "profileUrl": "https://unsplash.com/@creatopy"
+    },
+    "unsplashDescription": "a wooden house with a walkway leading to it"
+  },
+  "hero": {
+    "id": "BwMXW975CZM",
+    "src": "https://images.unsplash.com/photo-1783408236449-df9fb936e5d2?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTB8fHdhcm0lMjBtaW5pbWFsaXN0JTIwbGl2aW5nJTIwcm9vbSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzk0OTA3Mjg3fDA&ixlib=rb-4.1.0",
+    "width": 3000,
+    "height": 3600,
+    "color": "#735940",
+    "credit": {
+      "name": "Maverick Frame",
+      "profileUrl": "https://unsplash.com/@maverickframe"
+    },
+    "unsplashDescription": "Modern minimalist open-plan living room with kitchen and dining area"
+  },
+  "journal-imperfect-materials": {
+    "id": "_GaJsGrSXCE",
+    "src": "https://images.unsplash.com/photo-1787484537420-12b9115f331e?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8Nnx8dHJhdmVydGluZSUyMHN0b25lJTIwdGV4dHVyZXxlbnwxfDJ8fHwxNzk0OTA3MzI5fDA&ixlib=rb-4.1.0",
+    "width": 2787,
+    "height": 2787,
+    "color": "#d9c0a6",
+    "credit": {
+      "name": "Andy Watkins",
+      "profileUrl": "https://unsplash.com/@andywatkins"
+    },
+    "unsplashDescription": "A textured surface of tan and brown sedimentary rock with swirling patterns"
+  },
+  "journal-minimalist-living": {
+    "id": "J2EiiT8nhws",
+    "src": "https://images.unsplash.com/photo-1768578927265-e96761cd58e8?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTV8fHdhcm0lMjBtaW5pbWFsaXN0JTIwbGl2aW5nJTIwcm9vbSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzk0OTA3Mjg3fDA&ixlib=rb-4.1.0",
+    "width": 4160,
+    "height": 6240,
+    "color": "#a67359",
+    "credit": {
+      "name": "Caroline Badran",
+      "profileUrl": "https://unsplash.com/@___atmos"
+    },
+    "unsplashDescription": "A comfortable sofa in a room with wood paneling"
+  },
+  "journal-natural-light": {
+    "id": "gX1aDOsmV1o",
+    "src": "https://images.unsplash.com/photo-1772442364499-52f96e8fc4d4?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTN8fHdhcm0lMjBtaW5pbWFsaXN0JTIwbGl2aW5nJTIwcm9vbSUyMG5hdHVyYWwlMjBsaWdodHxlbnwxfDF8fHwxNzk0OTA3Mjg3fDA&ixlib=rb-4.1.0",
+    "width": 4129,
+    "height": 6194,
+    "color": "#a67340",
+    "credit": {
+      "name": "Tim Schmidbauer",
+      "profileUrl": "https://unsplash.com/@timschmidbauer"
+    },
+    "unsplashDescription": "Two textured vases with dry branches near window"
+  },
+  "philosophy": {
+    "id": "XgzQqD_FbhM",
+    "src": "https://images.unsplash.com/photo-1789385745006-b55a3ef3bb07?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8MTh8fGFyY2hpdGVjdHVyZSUyMGNvbmNyZXRlJTIwbGlnaHQlMjBzaGFkb3clMjBkZXRhaWx8ZW58MXwxfHx8MTc5NDkwNzMyOHww&ixlib=rb-4.1.0",
+    "width": 4000,
+    "height": 6000,
+    "color": "#d9d9c0",
+    "credit": {
+      "name": "Tomi Saputra",
+      "profileUrl": "https://unsplash.com/@udatommo"
+    },
+    "unsplashDescription": "Geometric beige stone panels with sharp vertical shadows on a building facade"
+  },
+  "project-forma-hero": {
+    "id": "CVVbynP7DQ4",
+    "src": "https://images.unsplash.com/photo-1553487164-47dd19cf0a72?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8Mnx8bWluaW1hbCUyMGNvZmZlZSUyMHNob3AlMjBpbnRlcmlvciUyMHdvb2R8ZW58MXx8fHwxNzk0OTA3MzI1fDA&ixlib=rb-4.1.0",
+    "width": 5249,
+    "height": 5186,
+    "color": "#8c7359",
+    "credit": {
+      "name": "White.Rainforest ™︎ ∙ 易雨白林.",
+      "profileUrl": "https://unsplash.com/@whiterainforest"
+    },
+    "unsplashDescription": "a room filled with wooden tables and benches"
+  },
+  "project-nara-hero": {
+    "id": "7mGOKWOr5F4",
+    "src": "https://images.unsplash.com/photo-1675657144518-025804f1812c?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8Nnx8dHJvcGljYWwlMjB2aWxsYSUyMGFyY2hpdGVjdHVyZSUyMG1pbmltYWx8ZW58MXx8fHwxNzk0OTA3MzI3fDA&ixlib=rb-4.1.0",
+    "width": 3871,
+    "height": 2582,
+    "color": "#404026",
+    "credit": {
+      "name": "Nerissa J",
+      "profileUrl": "https://unsplash.com/@nerissa_j_photography"
+    },
+    "unsplashDescription": "a house with a pool in the middle of it"
+  },
+  "project-serene-hero": {
+    "id": "rlesyj-1Kv0",
+    "src": "https://images.unsplash.com/photo-1766603636502-99ac1abcb6c7?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8M3x8bW9kZXJuJTIwaG91c2UlMjBleHRlcmlvciUyMGNvbmNyZXRlJTIwd29vZHxlbnwxfDB8fHwxNzk0OTA3MzI0fDA&ixlib=rb-4.1.0",
+    "width": 4975,
+    "height": 2798,
+    "color": "#40260c",
+    "credit": {
+      "name": "Alef Morais",
+      "profileUrl": "https://unsplash.com/@alef_visuals"
+    },
+    "unsplashDescription": "Modern house with wood and stone exterior"
+  },
+  "project-solace-hero": {
+    "id": "3-furLtfeGU",
+    "src": "https://images.unsplash.com/photo-1772442364639-20fe5e5438a1?ixid=M3wxMTM2NTcyfDB8MXxzZWFyY2h8OHx8d2FybSUyMG1pbmltYWxpc3QlMjBsaXZpbmclMjByb29tJTIwbmF0dXJhbCUyMGxpZ2h0fGVufDF8MXx8fDE3OTQ5MDcyODd8MA&ixlib=rb-4.1.0",
+    "width": 3998,
+    "height": 5996,
+    "color": "#260c0c",
+    "credit": {
+      "name": "Tim Schmidbauer",
+      "profileUrl": "https://unsplash.com/@timschmidbauer"
+    },
+    "unsplashDescription": "Sunlight streams into a modern dining room with wooden chairs"
+  }
+}
