@@ -10,7 +10,7 @@ function withReferral(url: string) {
   return u.toString()
 }
 
-const linkClass = 'underline decoration-rule underline-offset-2 transition-[text-decoration-color] duration-300 hover:decoration-ink'
+const linkClass = 'underline decoration-current/40 underline-offset-2 transition-[text-decoration-color] duration-300 hover:decoration-current'
 
 /** "Photo: Name / Unsplash", linking to the photographer's profile and to Unsplash, as the API guidelines require. */
 export function Credit({ credit }: { credit: Img['credit'] }) {

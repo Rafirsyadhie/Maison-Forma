@@ -42,11 +42,13 @@ type PlateProps = {
   className?: string
   /** Sizing overrides for the frame, e.g. capping a tall hero frame to the viewport height (the photo crops to fit). */
   frameClassName?: string
+  /** Caption without the plate label and with more space above it, so captions line up across a row. */
+  stackedCaption?: boolean
 }
 
 /**
  * The site's identity motif: a photograph set like a monograph plate, with a hairline caption that
- * carries its label, title and photo credit. Linked plates zoom slightly on hover and keyboard focus.
+ * carries its label and title. Linked plates zoom slightly on hover and keyboard focus.
  */
 export function Plate({
   image,
@@ -60,6 +62,7 @@ export function Plate({
   parallax = false,
   className,
   frameClassName,
+  stackedCaption = false,
 }: PlateProps) {
   let photo: ReactNode = (
     <Image
@@ -83,24 +86,32 @@ export function Plate({
 
   return (
     <figure className={cn(href && 'group/card', className)}>
-      {href ? (
-        <Link href={href} tabIndex={-1} aria-hidden="true" className={frameClass} style={frameStyle}>
-          {photo}
-        </Link>
-      ) : (
-        <div className={frameClass} style={frameStyle}>
-          {photo}
+      <div className="group/photo relative">
+        {href ? (
+          <Link href={href} tabIndex={-1} aria-hidden="true" className={frameClass} style={frameStyle}>
+            {photo}
+          </Link>
+        ) : (
+          <div className={frameClass} style={frameStyle}>
+            {photo}
+          </div>
+        )}
+        {/* Unsplash credit, kept quiet: it surfaces on hover or keyboard focus, and stays faintly visible on touch screens. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/45 to-transparent px-3 pt-8 pb-2.5 text-[0.6875rem] leading-none tracking-[0.02em] text-white opacity-0 transition-opacity duration-300 group-hover/photo:opacity-100 group-focus-within/photo:opacity-100 [@media(hover:none)]:opacity-80">
+          <span className="pointer-events-auto">
+            <Credit credit={image.credit} />
+          </span>
         </div>
-      )}
+      </div>
 
-      {/* Every photograph carries its Unsplash credit, so the caption is always present. */}
-      <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-meta text-ink-muted">
-        <div>
+      {stackedCaption ? (
+        caption ? <figcaption className="mt-5 text-meta text-ink-muted">{caption}</figcaption> : null
+      ) : label || caption ? (
+        <figcaption className="mt-3 text-meta text-ink-muted">
           {label ? <span className="mr-2 tracking-[0.06em] text-ink uppercase">{label}</span> : null}
           {caption}
-        </div>
-        <Credit credit={image.credit} />
-      </figcaption>
+        </figcaption>
+      ) : null}
     </figure>
   )
 }

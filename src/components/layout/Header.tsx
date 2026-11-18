@@ -149,7 +149,6 @@ export function Header() {
 
           <div className="mt-auto pb-8 text-meta text-ink-muted">
             <p>{site.location}</p>
-            <p className="mt-1">{site.disclosure}</p>
           </div>
         </div>
       </dialog>
