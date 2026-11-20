@@ -1,4 +1,4 @@
-import type { Article, Img } from '@/data/types'
+import type { Article, Captioned, Img, Project } from '@/data/types'
 import type { Ratio } from '@/components/ui/Plate'
 
 /**
@@ -11,6 +11,16 @@ export const CONTENT_WIDTH_SIZES =
 /** Portrait sources go in a 4:5 frame, landscape ones in 3:2, so crops never cut away most of a photo. */
 export function ratioFor(image: Img): Ratio {
   return image.width > image.height * 1.1 ? '3/2' : '4/5'
+}
+
+const isLandscape = (c: Captioned) => ratioFor(c.image) === '3/2'
+
+/**
+ * A project's gallery in page order (Plates 02 to 04): a landscape photo, if any, leads so it takes
+ * the wide side of the first pair. Shared by the page layout and the lightbox so both agree.
+ */
+export function orderedGallery(project: Project): [Captioned, Captioned, Captioned] {
+  return [...project.gallery].sort((x, y) => Number(isLandscape(y)) - Number(isLandscape(x))) as [Captioned, Captioned, Captioned]
 }
 
 /** A 1200×630 JPEG crop for Open Graph, served by Unsplash's CDN (crawlers don't accept AVIF). */

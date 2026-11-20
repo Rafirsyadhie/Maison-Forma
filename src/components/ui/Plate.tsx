@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Img } from '@/data/types'
 import { cn } from '@/lib/cn'
+import { LightboxTrigger } from '@/components/projects/Lightbox'
 import { Credit } from './Credit'
 import { Parallax } from './Parallax'
 import { ImageReveal } from './Reveal'
@@ -44,6 +45,8 @@ type PlateProps = {
   frameClassName?: string
   /** Caption without the plate label and with more space above it, so captions line up across a row. */
   stackedCaption?: boolean
+  /** Position of this photograph in the surrounding LightboxProvider's set; makes the photo open the viewer. */
+  zoomIndex?: number
 }
 
 /**
@@ -63,6 +66,7 @@ export function Plate({
   className,
   frameClassName,
   stackedCaption = false,
+  zoomIndex,
 }: PlateProps) {
   let photo: ReactNode = (
     <Image
@@ -96,6 +100,7 @@ export function Plate({
             {photo}
           </div>
         )}
+        {zoomIndex !== undefined && !href ? <LightboxTrigger index={zoomIndex} /> : null}
         {/* Unsplash credit, kept quiet: it surfaces on hover or keyboard focus, and stays faintly visible on touch screens. */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/45 to-transparent px-3 pt-8 pb-2.5 text-[0.6875rem] leading-none tracking-[0.02em] text-white opacity-0 transition-opacity duration-300 group-hover/photo:opacity-100 group-focus-within/photo:opacity-100 [@media(hover:none)]:opacity-80">
           <span className="pointer-events-auto">

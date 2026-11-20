@@ -54,6 +54,16 @@
   --animate-clip-up: clip-up 1s var(--ease-editorial) both;
   /* Mobile menu: a modal, so 320ms (inside the 200-500ms band for dialogs). */
   --animate-menu-in: fade-up 0.32s var(--ease-editorial) both;
+  /* Lightbox photograph: fades in, travelling from the side it came from (--lightbox-from). */
+  --animate-lightbox-in: lightbox-in 0.45s var(--ease-editorial) both;
+
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+      translate: var(--lightbox-from, 0) 0;
+      scale: 0.985;
+    }
+  }
 
   @keyframes rise {
     from {
@@ -305,4 +315,32 @@
     transform: none !important;
     clip-path: none !important;
   }
+}
+
+/* Lightbox: a full-screen modal <dialog> that fades in and out (display and overlay stay
+   discrete so the exit can play), and stops the page behind it from scrolling. */
+dialog.lightbox {
+  opacity: 0;
+  transition:
+    opacity 0.3s var(--ease-editorial),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+dialog.lightbox[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.lightbox[open] {
+    opacity: 0;
+  }
+}
+
+dialog.lightbox::backdrop {
+  background: transparent;
+}
+
+html:has(dialog.lightbox[open]) {
+  overflow: hidden;
 }

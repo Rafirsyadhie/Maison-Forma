@@ -3,7 +3,7 @@ import { Plate } from '@/components/ui/Plate'
 import { FadeIn } from '@/components/ui/Reveal'
 import type { Captioned, Project } from '@/data/types'
 import { cn } from '@/lib/cn'
-import { ratioFor } from '@/lib/content'
+import { orderedGallery, ratioFor } from '@/lib/content'
 
 const isLandscape = (c: Captioned) => ratioFor(c.image) === '3/2'
 
@@ -24,11 +24,7 @@ function Label({ id, children }: { id: string; children: ReactNode }) {
  */
 export function ProjectStory({ project }: { project: Project }) {
   // The landscape photo, if any, takes the wide side of the pair.
-  const [a, b, c] = [...project.gallery].sort((x, y) => Number(isLandscape(y)) - Number(isLandscape(x))) as [
-    Captioned,
-    Captioned,
-    Captioned,
-  ]
+  const [a, b, c] = orderedGallery(project)
   const cWide = isLandscape(c)
   const [lede, ...overviewRest] = project.overview
 
@@ -58,6 +54,7 @@ export function ProjectStory({ project }: { project: Project }) {
             ratio={isLandscape(a) ? '3/2' : '4/5'}
             sizes="(width >= 90rem) 760px, (width >= 64rem) 54vw, (width >= 48rem) 60vw, 100vw"
             label="Plate 02"
+            zoomIndex={1}
             caption={a.caption}
             className="col-span-4 md:col-span-5 lg:col-span-7"
             frameClassName={pairedFrame}
@@ -68,6 +65,7 @@ export function ProjectStory({ project }: { project: Project }) {
             ratio="4/5"
             sizes="(width >= 90rem) 540px, (width >= 64rem) 38vw, (width >= 48rem) 36vw, 100vw"
             label="Plate 03"
+            zoomIndex={2}
             caption={b.caption}
             className="col-span-4 md:col-span-3 lg:col-span-5"
             frameClassName={pairedFrame}
@@ -85,6 +83,7 @@ export function ProjectStory({ project }: { project: Project }) {
                 : '(width >= 90rem) 540px, (width >= 64rem) 38vw, (width >= 48rem) 48vw, 100vw'
             }
             label="Plate 04"
+            zoomIndex={3}
             caption={c.caption}
             className={cn('col-span-4', cWide ? 'md:col-span-5 lg:col-span-6' : 'md:col-span-4 lg:col-span-5')}
           />

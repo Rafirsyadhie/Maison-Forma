@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { LightboxProvider, type LightboxItem } from '@/components/projects/Lightbox'
 import { ProjectCard } from '@/components/projects/ProjectCard'
 import { ProjectPager } from '@/components/projects/ProjectPager'
 import { ProjectStory } from '@/components/projects/ProjectStory'
 import { Plate } from '@/components/ui/Plate'
 import { adjacentProjects, getProject, projects, relatedProjects } from '@/data/projects'
 import { cn } from '@/lib/cn'
-import { CONTENT_WIDTH_SIZES, ogImages } from '@/lib/content'
+import { CONTENT_WIDTH_SIZES, ogImages, orderedGallery } from '@/lib/content'
 
 export const dynamicParams = false
 
@@ -30,6 +31,16 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
   if (!project) notFound()
   const { previous, next } = adjacentProjects(project.slug)
   const related = relatedProjects(project.slug)
+
+  // The viewer's set, in page order; each Plate's zoomIndex points into it.
+  const [a, b, c] = orderedGallery(project)
+  const viewerItems: LightboxItem[] = [
+    { image: project.hero, label: 'Plate 01', caption: project.heroCaption },
+    { image: a.image, label: 'Plate 02', caption: a.caption },
+    { image: b.image, label: 'Plate 03', caption: b.caption },
+    { image: c.image, label: 'Plate 04', caption: c.caption },
+    { image: project.materialImage.image, label: 'Material', caption: project.materialImage.caption },
+  ]
 
   const facts = [
     { label: 'Category', value: project.category },
@@ -68,48 +79,52 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
         </div>
       </header>
 
-      <Plate
-        eager
-        image={project.hero}
-        ratio="16/9"
-        sizes={CONTENT_WIDTH_SIZES}
-        label="Plate 01"
-        caption={project.heroCaption}
-        className="px-page mt-12 md:mt-16"
-        frameClassName="max-h-[80svh]"
-      />
+      <LightboxProvider items={viewerItems}>
+        <Plate
+          eager
+          zoomIndex={0}
+          image={project.hero}
+          ratio="16/9"
+          sizes={CONTENT_WIDTH_SIZES}
+          label="Plate 01"
+          caption={project.heroCaption}
+          className="px-page mt-12 md:mt-16"
+          frameClassName="max-h-[80svh]"
+        />
 
-      <ProjectStory project={project} />
+        <ProjectStory project={project} />
 
-      <section aria-labelledby="materials-title" className="ground-ivory px-page py-section">
-        <div className="grid-editorial gap-y-12">
-          <div className="col-span-4 md:col-span-8 lg:col-span-6">
-            <h2 id="materials-title" className="text-display">
-              Material palette
-            </h2>
-            <dl className="mt-10 border-b border-rule">
-              {project.materials.map((m) => (
-                <div key={m.name} className="grid gap-2 border-t border-rule py-6 md:grid-cols-[14rem_1fr] md:gap-6">
-                  <dt className="font-display text-title">{m.name}</dt>
-                  <dd className="text-body text-ink-muted md:pt-1">{m.note}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-8 max-w-[60ch] text-meta text-ink-muted">
-              Photography is licensed from Unsplash and used to illustrate the concept. It does not show built work.
-            </p>
+        <section aria-labelledby="materials-title" className="ground-ivory px-page py-section">
+          <div className="grid-editorial gap-y-12">
+            <div className="col-span-4 md:col-span-8 lg:col-span-6">
+              <h2 id="materials-title" className="text-display">
+                Material palette
+              </h2>
+              <dl className="mt-10 border-b border-rule">
+                {project.materials.map((m) => (
+                  <div key={m.name} className="grid gap-2 border-t border-rule py-6 md:grid-cols-[14rem_1fr] md:gap-6">
+                    <dt className="font-display text-title">{m.name}</dt>
+                    <dd className="text-body text-ink-muted md:pt-1">{m.note}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-8 max-w-[60ch] text-meta text-ink-muted">
+                Photography is licensed from Unsplash and used to illustrate the concept. It does not show built work.
+              </p>
+            </div>
+            <Plate
+              reveal
+              image={project.materialImage.image}
+              ratio="4/5"
+              sizes="(width >= 64rem) 30vw, (width >= 48rem) 50vw, 100vw"
+              label="Material"
+              zoomIndex={4}
+              caption={project.materialImage.caption}
+              className="col-span-4 md:col-span-4 lg:col-span-4 lg:col-start-9"
+            />
           </div>
-          <Plate
-            reveal
-            image={project.materialImage.image}
-            ratio="4/5"
-            sizes="(width >= 64rem) 30vw, (width >= 48rem) 50vw, 100vw"
-            label="Material"
-            caption={project.materialImage.caption}
-            className="col-span-4 md:col-span-4 lg:col-span-4 lg:col-start-9"
-          />
-        </div>
-      </section>
+        </section>
+      </LightboxProvider>
 
       <section aria-labelledby="related-title" className="px-page py-section">
         <h2 id="related-title" className="text-display">
