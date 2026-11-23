@@ -46,7 +46,7 @@ export function Footer() {
       </div>
 
       <div className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-rule pt-6 text-meta text-ink-muted">
-        <p>© 2026 {site.name}</p>
+        <p>© 2026 {site.name} by rafirsyadhie</p>
       </div>
     </footer>
   )

@@ -69,7 +69,7 @@ export function ProjectFilterView({ projects, categories, active, onChoose }: Vi
           </button>
         </div>
       ) : (
-        <div className="grid-editorial mt-12 gap-y-14 md:mt-16 md:gap-y-20">
+        <div className="grid-editorial mt-6 gap-y-14 md:mt-8 md:gap-y-20">
           {visible.map((project, i) => {
             const slot = recipeSlot(i)
             return (
