@@ -9,8 +9,8 @@ const lines = ['A thoughtful', 'approach to', 'living.']
 // Intro motion is CSS, so it starts at first paint rather than after hydration.
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pl-page grid gap-y-10 pt-6 pb-16 md:pb-24 lg:grid-cols-12 lg:gap-x-[var(--gutter)] lg:pt-2">
-      <div className="pr-page lg:col-span-5 lg:self-end lg:pr-0 lg:pb-12">
+    <section aria-labelledby="hero-title" className="pl-page grid gap-y-10 pt-6 pb-16 md:pb-24 lg:grid-cols-12 lg:pb-0 lg:gap-x-[var(--gutter)] lg:pt-2">
+      <div className="pr-page lg:col-span-5 lg:self-center lg:pr-0 lg:pb-8">
         <h1 id="hero-title" className="text-hero">
           {lines.map((line, i) => (
             <span key={line} className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
@@ -41,7 +41,7 @@ export function Hero() {
         label="Plate 01"
         caption="A living space in natural light"
         className="pr-page lg:col-span-7 lg:pr-0"
-        frameClassName="max-h-[75svh] lg:max-h-[calc(100svh-7.5rem)]"
+        frameClassName="max-h-[75svh] lg:max-h-[min(calc(100svh-7.5rem),34vw)]"
       />
     </section>
   )
